@@ -1,0 +1,127 @@
+---
+layout: layouts/base.njk
+permalink: /
+pageType: home
+---
+{%- from "partials/macros.njk" import todo, cover, postArt, kind %}
+{%- set desk = collections.books | byStatus("reading") %}
+{%- set posts = collections.postsNewest | take(3) %}
+<section class="hero" aria-labelledby="hero-h">
+  <div class="ad">
+    <div class="cutout">
+      {%- if site.photo %}
+      <img src="{{ site.photo }}" alt="{{ site.name }}" width="600" height="750">
+      {%- else %}
+      <figure class="art" data-art="" aria-hidden="true"></figure>
+      {%- endif %}
+    </div>
+    <div class="chips" aria-hidden="true"><i style="background:var(--red)"></i><i style="background:var(--yellow)"></i><i style="background:var(--green)"></i><i style="background:var(--paper)"></i></div>
+    <p class="kicker caps">{{ site.city }} · {{ site.jobTitle }}</p>
+    <h1 id="hero-h" class="sr-only">{{ site.name }}</h1>
+    <div class="copy">
+      <p>Hi, I'm Arul. I work as an AI consultant, a forward-deployed engineer if you like job titles. In practice that means sitting with a team, finding the part of their work where AI actually helps, and building it with them until it holds up in real use.</p>
+      <p>This is where I write about things I've worked on, what I'm reading, and whatever I'm geeking out on this month. <a href="#writing">The writing is down here</a>, and I'm always happy to <a href="#elsewhere">hear from you</a>.</p>
+    </div>
+    <div class="signoff"><p>{{ site.name }}<br>{{ site.city }}</p><span class="roundel" aria-hidden="true">AP</span></div>
+  </div>
+</section>
+
+<section class="ad" id="career" aria-labelledby="career-h">
+  <span class="tab caps">01 · Career</span>
+  <h2 id="career-h">The work, briefly.</h2>
+  <ul class="ledger">
+    {%- for job in career %}
+    <li><span class="y">{{ todo(job.years, "years") }}{% if job.until %}–{{ job.until }}{% endif %}</span><p><b>{{ todo(job.role, "role") }}, {{ todo(job.company, "company") }}.</b> {% if job.line %}{{ job.line | safe }}{% else %}{{ todo("", "one or two sentences") }}{% endif %}</p></li>
+    {%- endfor %}
+  </ul>
+</section>
+
+<section class="writing" id="writing" aria-labelledby="writing-h">
+  <div class="ad">
+    <span class="tab caps">02 · Writing</span>
+    <h2 id="writing-h">Notes from the workbench.</h2>
+    {%- if posts.length %}
+    <ul class="posts">
+      {%- for post in posts %}
+      <li>{{ postArt(post.page.fileSlug, post.data.art, post.data.cover) }}
+        <p class="meta"><time datetime="{{ post.date | isoDate }}">{{ post.date | dateShort }}</time> · {{ post.content | readingTime }}</p>
+        <h3><a href="{{ post.url }}">{{ post.data.title }}</a></h3>
+        <p>{{ post.data.summary }}</p></li>
+      {%- endfor %}
+    </ul>
+    <p class="all"><a class="go caps" href="/blog/">All writing</a></p>
+    {%- else %}
+    <p class="lib-intro" style="color:var(--on-ink-muted)">The first posts are on their way.</p>
+    {%- endif %}
+  </div>
+</section>
+
+<section class="ad reading" id="library" aria-labelledby="library-h">
+  <span class="tab caps">03 · Library</span>
+  <h2 id="library-h">On the desk.</h2>
+  <p class="lib-intro">What I'm reading right now. Everything I've finished is in the library.</p>
+  {%- if desk.length %}
+  <ul class="shelf">
+    {%- for b in desk %}
+    {%- set bPosts = collections.postsNewest | postsForBook(b) %}
+    <li><div class="spine {{ cover(b.data.colour) }}" aria-hidden="true"><b class="caps">{{ b.data.title | softHyphens }}</b></div>
+      <h3 class="serif">{{ b.data.title }} <span>by {{ b.data.author }}</span></h3>
+      {%- if b.content | plain %}
+      <p>{{ b.content | plain | truncate(180) }}</p>
+      {%- endif %}
+      <p class="from"><span class="spec">{{ kind(b.data.kind) }}Reading</span>{% for p in bPosts %} · From the blog: <a href="{{ p.url }}">{{ p.data.title }}</a>{% endfor %}</p></li>
+    {%- endfor %}
+  </ul>
+  {%- endif %}
+  <p class="all"><a class="go caps" href="/library/">The whole library</a></p>
+</section>
+
+<section class="playlist" id="playlist" aria-labelledby="pl-h">
+  <div class="ad">
+    <span class="tab caps">04 · Playlists</span>
+    <h2 id="pl-h">On repeat.</h2>
+    <p class="lead">What I'm listening to lately. It never settles for long.</p>
+    {%- set lists = playlist.playlists or [] %}
+    {%- set main = lists | first %}
+    {%- if main %}
+    <div class="pl">
+      <div class="player" data-list="{{ main.id }}">
+        <button class="load" type="button" aria-describedby="pl-hint"><i aria-hidden="true"></i>Load the player</button>
+        <p class="hint" id="pl-hint">Loads YouTube Music's player. Nothing plays until you press play.</p>
+      </div>
+      <div>
+        <h3>{{ main.name }}</h3>
+        <p class="meta">{{ main.count }} tracks</p>
+        <ol class="tracks" aria-label="Some of the tracks">
+          {%- for t in main.tracks %}
+          <li><span><b>{{ t.title }}</b> · {{ t.artist }}</span></li>
+          {%- endfor %}
+        </ol>
+        <a class="open" href="https://music.youtube.com/playlist?list={{ main.id }}">Open in YouTube Music</a>
+      </div>
+    </div>
+    {%- endif %}
+    {%- if lists.length > 1 %}
+    <ul class="more-pl" aria-label="More playlists">
+      {%- for p in lists.slice(1) %}
+      <li>
+        <h3><a href="https://music.youtube.com/playlist?list={{ p.id }}">{{ p.name }}</a></h3>
+        <p class="meta">{{ p.count }} tracks</p>
+        <p class="few">{% for t in p.tracks %}{{ t.title }} · {{ t.artist }}{% if not loop.last %}<br>{% endif %}{% endfor %}</p>
+      </li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+  </div>
+</section>
+
+<section class="ad" id="elsewhere" aria-labelledby="elsewhere-h">
+  <span class="tab caps">05 · Elsewhere</span>
+  <h2 id="elsewhere-h">Say hello.</h2>
+  <div class="links">
+    <a href="{{ site.links.github }}">GitHub</a>
+    {%- if site.links.linkedin %}<a href="{{ site.links.linkedin }}">LinkedIn</a>{% else %}<span class="pending">LinkedIn <span class="todo">link</span></span>{% endif %}
+    {%- if site.links.email %}<a href="mailto:{{ site.links.email }}">Email</a>{% else %}<span class="pending">Email <span class="todo">address</span></span>{% endif %}
+    <a href="/feed.xml">RSS</a>
+  </div>
+</section>

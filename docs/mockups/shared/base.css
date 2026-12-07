@@ -1,0 +1,91 @@
+/* Shared base for all mockups: Hot Hatch tokens + accessibility defaults.
+   Values come from docs/reference/theme.md and docs/reference/accessibility.md.
+   One fixed colour scheme: no dark mode, no prefers-color-scheme. */
+
+:root {
+  --paper: #F5EEE1;   /* Brochure Paper: page background */
+  --card: #FBFAF5;    /* Championship White: cards */
+  --ink: #1C1B20;     /* Dashboard Black: text (14.8:1) */
+  --muted: #5E5850;   /* secondary text (6.1:1) */
+  --line: #D9CFBD;    /* decorative rules only (1.3:1) */
+  --red: #C42821;     /* Mars Red: links, primary accent (5.0:1) */
+  --blue: #0A3AA6;    /* Tomica Blue: headings, second accent (8.4:1) */
+  --yellow: #E2C21A;  /* Pop Yellow: fills only, ink on top */
+  --green: #22A866;   /* Pop Green: fills only, ink on top */
+
+  --f-display: "Unbounded", system-ui, sans-serif;
+  --f-spec: "Archivo", system-ui, sans-serif;
+  --f-ui: "Bricolage Grotesque", system-ui, sans-serif;
+  --f-read: "Fraunces", Georgia, serif;
+
+  --wrap: 1180px;
+  --gutter: clamp(16px, 4vw, 40px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.0625rem/1.55 var(--f-ui);
+}
+img, svg { display: block; max-width: 100%; height: auto; }
+h1, h2, h3 { margin: 0; line-height: 1.1; }
+p { margin: 0; }
+
+/* Links: underlined, because red vs ink is only 3:1 (colour alone can't mark a link). */
+a { color: var(--red); text-decoration: underline; text-decoration-thickness: 0.08em; text-underline-offset: 0.18em; }
+a:hover { text-decoration-thickness: 0.16em; }
+
+/* Focus: always visible, ink outline with offset (14.8:1 on paper). */
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
+
+.skip {
+  position: absolute; left: 12px; top: -100px; z-index: 100;
+  background: var(--ink); color: var(--paper); padding: 10px 14px; font-weight: 600;
+}
+.skip:focus { top: 12px; }
+
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Spec text (numbers, dates, tables) */
+.spec { font-family: var(--f-spec); font-stretch: 75%; font-weight: 600; letter-spacing: 0.01em; }
+
+/* Generated post art. Decorative: always aria-hidden. */
+.art { margin: 0; background: var(--card); overflow: hidden; }
+.art svg { width: 100%; height: 100%; }
+
+/* Mockup switcher bar (not part of the design) */
+.mock-bar {
+  font: 500 13px/1.3 system-ui, sans-serif; background: #2a2a2e; color: #f1f1f1;
+  padding: 8px var(--gutter); display: flex; gap: 14px; flex-wrap: wrap; align-items: center;
+}
+.mock-bar a { color: #fff; }
+.mock-bar b { font-weight: 700; }
+
+/* Calm post body, shared by every style's post page */
+.prose { font-family: var(--f-read); font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem); line-height: 1.65; font-variation-settings: "SOFT" 50; }
+.prose > * + * { margin-top: 1.1em; }
+.prose h2 { font-family: var(--f-read); font-weight: 600; font-size: 1.45em; margin-top: 1.8em; line-height: 1.2; }
+.prose blockquote { margin-left: 0; padding-left: 1em; border-left: 3px solid var(--red); font-style: italic; }
+.prose pre { font: 0.8em/1.55 ui-monospace, "SF Mono", Menlo, monospace; background: var(--ink); color: var(--paper); padding: 1em 1.2em; border-radius: 6px; overflow-x: auto; }
+.prose code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.85em; }
+.prose figure { margin-left: 0; margin-right: 0; }
+.prose figcaption { font: 500 0.8rem/1.4 var(--f-ui); color: var(--muted); margin-top: 0.5em; }
+.prose ul, .prose ol { padding-left: 1.2em; }
+.prose li + li { margin-top: 0.35em; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* Windows High Contrast: let system colours win, keep edges visible. */
+@media (forced-colors: active) {
+  .art { forced-color-adjust: none; }
+  a { color: LinkText; }
+}
+
+/* No-JS / not-yet-rendered placeholder: the grille stripe in plain CSS. */
+.art:empty { background: linear-gradient(180deg, var(--paper) 0 37.5%, var(--ink) 37.5% 47.5%, var(--red) 47.5% 50%, var(--ink) 50% 62.5%, var(--paper) 62.5%); }

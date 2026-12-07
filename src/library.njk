@@ -1,0 +1,55 @@
+---
+layout: layouts/base.njk
+permalink: /library/
+pageType: library
+title: Library
+description: Books, comics and manga I've read, and what I'm reading now.
+---
+{%- from "partials/macros.njk" import cover, kind %}
+{%- set books = collections.books or [] %}
+{%- set reading = books | byStatus("reading") %}
+{%- set posts = collections.postsNewest %}
+{%- macro entry(b) %}
+  {%- set bPosts = posts | postsForBook(b) %}
+  <li id="{{ b.page.fileSlug }}">
+    <div class="spine {{ cover(b.data.colour) }}" aria-hidden="true"><b class="caps">{{ b.data.title | softHyphens }}</b></div>
+    <h3 class="serif">{{ b.data.title }} <span>by {{ b.data.author }}</span></h3>
+    <p class="meta">{{ kind(b.data.kind) }}{% if b.data.status == "reading" %}Reading{% if b.data.started %} · started {{ b.data.started | monthYear }}{% endif %}{% else %}Finished{% if b.data.finished %} · {{ b.data.finished | monthYear }}{% endif %}{% endif %}</p>
+    {%- if b.content | plain %}
+    <div class="note">{{ b.content | safe }}</div>
+    {%- endif %}
+    {%- for p in bPosts %}
+    <p class="from">From the blog: <a href="{{ p.url }}">{{ p.data.title }}</a></p>
+    {%- endfor %}
+  </li>
+{%- endmacro %}
+<header class="head"><div class="inner">
+  <p class="k caps">03 · Library</p>
+  <h1>The library.</h1>
+  <p class="intro">Books, comics and manga: what's on the desk now, and what I've finished.</p>
+  {%- set writtenAbout = books | withPosts(posts) | length %}
+  <p class="count"><span>{{ reading.length }} on the desk</span><span>{{ books | byStatus("finished") | length }} finished</span>{% if writtenAbout %}<span>{{ writtenAbout }} written about</span>{% endif %}</p>
+</div></header>
+
+<div class="list">
+  {%- if reading.length %}
+  <section class="year" aria-labelledby="y-now">
+    <h2 id="y-now" class="caps">On the desk</h2>
+    <ul class="shelf books">{% for b in reading %}{{ entry(b) }}{% endfor %}</ul>
+  </section>
+  {%- endif %}
+  {%- for y in books | finishedYears %}
+  <section class="year" aria-labelledby="y-{{ y }}">
+    <h2 id="y-{{ y }}" class="caps">{{ y }}</h2>
+    <ul class="shelf books">{% for b in books | finishedIn(y) %}{{ entry(b) }}{% endfor %}</ul>
+  </section>
+  {%- endfor %}
+  {%- set undated = books | finishedUndated %}
+  {%- if undated.length %}
+  <section class="year" aria-labelledby="y-read">
+    <h2 id="y-read" class="caps">{{ "Earlier" if (books | finishedYears).length else "Finished" }}</h2>
+    <ul class="shelf books">{% for b in undated %}{{ entry(b) }}{% endfor %}</ul>
+  </section>
+  {%- endif %}
+  {%- if not books.length %}<p class="empty">The shelf is being stocked.</p>{% endif %}
+</div>

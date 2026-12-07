@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building this site, slowly · Arul Praveen T</title>
+<meta name="description" content="A cockpit, a city map, a mind upload, and why I ended up with a car brochure.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400,50;0,9..144,600,50;1,9..144,400,50;1,9..144,600,50&display=swap">
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+/* Final sample post: French 80s header (blue field, slanted edge, italic caps kicker),
+   long-copy body (serif, drop cap, one picture the text wraps around). Calm register. */
+.caps { font-family: var(--f-spec); font-style: italic; font-stretch: 125%; font-weight: 900; text-transform: uppercase; }
+.site-head { background: var(--ink); }
+.site-head .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 14px; padding-bottom: 14px; }
+.site-head a { color: var(--paper); }
+.site-head .brand { text-decoration: none; font-size: 1.05rem; }
+.site-head :focus-visible, .head :focus-visible { outline-color: var(--paper); }
+
+.head { background: var(--blue); color: var(--paper); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 5vw), 0 100%); padding: clamp(40px, 6vw, 72px) 0 calc(5vw + 40px); }
+.head .inner { max-width: 760px; margin: 0 auto; padding: 0 var(--gutter); text-align: center; }
+.head .k { color: var(--yellow); font-size: 0.9rem; }
+.head h1 { margin-top: 16px; font: 600 clamp(2.2rem, 1.4rem + 3vw, 3.6rem)/1.06 var(--f-read); font-variation-settings: "SOFT" 50; letter-spacing: -0.015em; }
+.head .meta { margin-top: 16px; font: 400 1rem/1.4 var(--f-read); font-style: italic; }
+.head .art { width: 132px; aspect-ratio: 1; margin: 30px auto 0; clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%); }
+
+.col { max-width: 68ch; margin: 0 auto; padding: 8px var(--gutter) 0; }
+.prose > p:first-of-type::first-letter { font-weight: 600; font-size: 3.2em; float: left; line-height: 0.82; margin: 0.06em 0.08em 0 0; color: var(--red); }
+.prose h2 { font-size: 1.5em; }
+/* The long-copy trick: text wraps around a slanted picture */
+.wrapfig { float: right; width: 44%; margin: 0.4em 0 0.8em 1.4em; shape-outside: polygon(10% 0, 100% 0, 100% 100%, 0 100%); shape-margin: 12px; }
+.wrapfig .art { aspect-ratio: 3 / 4; clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%); }
+.wrapfig figcaption { text-align: right; }
+.clear { clear: both; }
+.palette { display: flex; gap: 8px; flex-wrap: wrap; padding: 0; list-style: none; }
+.palette li { display: inline-flex; align-items: center; gap: 8px; font: 500 0.85rem/1 var(--f-ui); }
+.palette i { width: 20px; height: 20px; outline: 1px solid var(--ink); }
+.sign { margin-top: 40px; display: flex; justify-content: flex-end; align-items: center; gap: 14px; text-align: right; font: 400 0.95rem/1.35 var(--f-read); font-style: italic; color: var(--muted); }
+.roundel { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--yellow); color: var(--ink); font: 800 0.8rem/1 var(--f-display); font-style: normal; }
+.foot { margin: 64px 0 80px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.foot a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 26px 0 20px; background: var(--red); color: var(--paper); text-decoration: none; font: 900 italic 0.95rem/1 var(--f-spec); font-stretch: 125%; text-transform: uppercase; clip-path: polygon(0 0, 100% 0, 93% 100%, 0 100%); }
+.foot a:focus-visible { outline: none; background: var(--ink); }
+.stripes { height: 18px; background: linear-gradient(180deg, var(--yellow) 0 33%, var(--red) 33% 66%, var(--blue) 66%); }
+@media (max-width: 640px) { .wrapfig { float: none; width: 70%; margin: 1.2em auto; } }
+</style>
+</head>
+<body>
+<div class="mock-bar"><b>Final sample · post</b> <a href="index.html">Home page</a> <a href="../brochure/index.html">Brochure options</a> <span>Draft written from our planning notes; rewrite it in your own words.</span></div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap"><a class="brand caps" href="index.html">Arul Praveen T</a><a href="index.html#writing">← All writing</a></div></header>
+
+<main id="main">
+  <article>
+    <header class="head"><div class="inner">
+      <p class="k caps">03 · Writing</p>
+      <h1>Building this site, slowly.</h1>
+      <p class="meta"><time datetime="2026-12-03">3 December 2026</time> · five minutes</p>
+      <figure class="art" data-art="building-this-site-slowly" data-style="stripes" aria-hidden="true"></figure>
+    </div></header>
+
+    <div class="col prose">
+      <p>I wanted a home on the internet that felt like me, not like a CV. Somewhere a person who wants to know me can land, read a bit, and leave knowing who they talked to. So I'm building it the slow way: one decision at a time, written down, nothing scaffolded before it's needed.</p>
+      <p>The plan is simple. A home page about me, with career as one part of it rather than the whole thing. A blog where the text is the point. A "now reading" shelf. Links to find me elsewhere. That's it for now.</p>
+
+      <h2>The cockpit I didn't build</h2>
+      <p>The first idea was a mech cockpit. I love Pacific Rim, that whole cancel-the-apocalypse energy, rain and neon outside the glass. The home page would be the view from inside, with each section a system you bring online.</p>
+      <p>We even mocked it up. The first version had a giant robot standing in the windshield, which makes no sense when you're the one inside the robot. The second version fixed that. Then I looked at it and realised it was one interest dressed up as a whole person. I'm not just a sci-fi nerd.</p>
+
+      <h2>Mood boards, properly</h2>
+      <figure class="wrapfig"><div class="art" data-art="mood-board" data-style="grille" aria-hidden="true"></div><figcaption>Every post gets its own generated art.</figcaption></figure>
+      <p>So we started again, the right way round. A long, dating-app style interview first: mornings, music, cities, humour, what I'd buy, what my desk looks like. Then three directions built from all of it, not from one part.</p>
+      <p>One was a city builder, because I'll lose a weekend to Cities: Skylines without noticing. It turned into an invented city on a parchment map, a bit Skyrim. One was "Exocortex", the cockpit idea grown up, borrowing from Accelerando. And one was hot hatches: small, cute cars that are a lot punchier than they look.</p>
+      <p>The hot hatch won. Not racing, I'm not into that. The cars themselves: a Golf GTI with tartan seats and a golf-ball gear knob, a properly serious little car with a joke hidden inside. That felt right.</p>
+      <p class="clear"></p>
+
+      <h2>From cars to brochures</h2>
+      <p>The look came from the paperwork rather than the cars: old sales brochures and print ads. We tried a modernist catalogue, a French one, a Japanese one and a sixties long-copy ad. This page is the French brochure's colour and slanted type mixed with the long-copy ad's calm columns and big serif headlines.</p>
+      <ul class="palette" aria-label="The palette">
+        <li><i style="background:#F5EEE1"></i>Paper</li>
+        <li><i style="background:#1C1B20"></i>Ink</li>
+        <li><i style="background:#C42821"></i>Red</li>
+        <li><i style="background:#0A3AA6"></i>Blue</li>
+        <li><i style="background:#E2C21A"></i>Yellow</li>
+        <li><i style="background:#22A866"></i>Green</li>
+      </ul>
+
+      <h2>A few rules I'm keeping</h2>
+      <ul>
+        <li><strong>One colour scheme.</strong> No dark mode, no toggle. I decide how the site looks.</li>
+        <li><strong>Accessible everywhere.</strong> WCAG 2.2 AA on every page, the fun ones included: underlined links, visible focus, nothing that only works with a mouse.</li>
+        <li><strong>Text in the HTML.</strong> Everything you read here is plain HTML. Animation and art are extras on top.</li>
+        <li><strong>The theme changes the look, not the voice.</strong> No car puns. You're welcome.</li>
+      </ul>
+      <blockquote><p>Fun, not chaotic: whatever you're looking at is in focus, and everything around it gets out of the way.</p></blockquote>
+
+      <h2>What's next</h2>
+      <p>Picking the tech stack, then a small server to host it on, then the first real posts about the work I've done. Slowly, and one step at a time.</p>
+      <div class="sign"><span>Arul</span><span class="roundel" aria-hidden="true">AP</span></div>
+
+      <nav class="foot" aria-label="More posts">
+        <a href="index.html#writing">← All writing</a>
+        <a href="index.html">Home</a>
+      </nav>
+    </div>
+  </article>
+</main>
+<div class="stripes" role="presentation"></div>
+<script src="../shared/art.js"></script>
+</body>
+</html>

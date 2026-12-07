@@ -1,0 +1,8 @@
+{# Shows the value, or a yellow placeholder naming what's missing. #}
+{% macro todo(value, label) %}{% if value %}{{ value }}{% else %}<span class="todo">{{ label }}</span>{% endif %}{% endmacro %}
+{# Cover colour class for a library entry. #}
+{% macro cover(colour) %}c-{{ colour if colour in ["red", "blue", "yellow", "green"] else "blue" }}{% endmacro %}
+{# A post's picture: its cover image when the essay folder has one, else generated art. Decorative either way. #}
+{% macro postArt(slug, style, image, eager) %}{% if image %}<figure class="art photo" aria-hidden="true"><img src="{{ image }}" alt=""{% if not eager %} loading="lazy"{% endif %} decoding="async"></figure>{% else %}<figure class="art" data-art="{{ slug }}" data-style="{{ style }}" aria-hidden="true"></figure>{% endif %}{% endmacro %}
+{# "Comic · " / "Manga · " before a library entry's status; books get nothing. #}
+{% macro kind(k) %}{% if k == "comic" %}Comic · {% elif k == "manga" %}Manga · {% endif %}{% endmacro %}

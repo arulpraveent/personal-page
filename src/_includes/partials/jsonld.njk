@@ -1,0 +1,9 @@
+{%- if pageType == "home" %}
+<script type="application/ld+json">{{ site | ldHome(playlist) | safe }}</script>
+{%- elif pageType == "post" %}
+<script type="application/ld+json">{{ site | ldPost({ title: title, summary: summary, cover: cover, page: page, updated: updated, topics: topics }, collections.books | bookForPost(book, page.fileSlug)) | safe }}</script>
+{%- elif pageType == "blog" %}
+<script type="application/ld+json">{{ site | ldBlog(collections.postsNewest) | safe }}</script>
+{%- elif pageType == "library" %}
+<script type="application/ld+json">{{ site | ldLibrary(collections.books, collections.postsNewest) | safe }}</script>
+{%- endif %}

@@ -1,0 +1,78 @@
+# Build the site with Eleventy and publish it to GitHub Pages.
+# Hosting: docs/decisions/0002-hosting.md. Content: docs/decisions/0003-content-source.md.
+#
+# Content comes from the private writing repo when these are set in
+# Settings → Secrets and variables → Actions:
+#   variable WRITING_REPO          arulpraveent/essays
+#   secret   WRITING_DEPLOY_KEY    private half of a read-only deploy key on that repo
+# Only its finalized/ and library/ folders are checked out; drafts, reviews and
+# notes never leave that repo. Until it's connected, the site builds from content-sample/.
+name: Deploy site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # by hand, or from the writing repo: gh workflow run deploy.yml -R arulpraveent/personal-page
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the site
+        uses: actions/checkout@v7
+
+      - name: Get the writing (private repo)
+        if: vars.WRITING_REPO != ''
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ vars.WRITING_REPO }}
+          ssh-key: ${{ secrets.WRITING_DEPLOY_KEY }}
+          path: .writing
+          sparse-checkout: |
+            finalized
+            library
+          fetch-depth: 0 # full history: a post's date is the day its file was first committed
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build
+        run: npm run build
+        env:
+          CONTENT_DIR: ${{ vars.WRITING_REPO != '' && '.writing' || 'content-sample' }}
+
+      - name: Record the content source
+        run: |
+          if [ -d .writing ]; then
+            echo "Content: ${{ vars.WRITING_REPO }} @ $(git -C .writing rev-parse --short HEAD)" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Content: content-sample/ (writing repo not connected yet)" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

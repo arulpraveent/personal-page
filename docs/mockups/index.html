@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hot Hatch Mockups</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Archivo:wdth,wght@62..125,400..700&family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400,50;0,9..144,600,50;1,9..144,400,50&display=swap">
+<link rel="stylesheet" href="shared/base.css">
+<style>
+main { padding-top: 40px; padding-bottom: 72px; display: grid; gap: 36px; }
+h1 { font: 800 clamp(2rem, 1.4rem + 2.4vw, 3rem)/1 var(--f-display); letter-spacing: -0.02em; }
+.intro p { margin-top: 14px; max-width: 70ch; color: var(--muted); }
+.cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+.card { border: 2px solid var(--ink); border-radius: 16px; background: var(--card); overflow: hidden; display: grid; grid-template-rows: 160px auto; }
+.card .art { border-bottom: 2px solid var(--ink); }
+.card .body { padding: 20px; display: grid; gap: 10px; align-content: start; }
+.card h2 { font: 800 1.3rem/1.1 var(--f-display); }
+.card p { font-size: 0.98rem; }
+.card ul { margin: 0; padding-left: 1.1em; font-size: 0.93rem; color: var(--muted); }
+.card .go { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
+.card .go a { min-height: 44px; display: inline-flex; align-items: center; padding: 0 16px; border: 2px solid var(--ink); border-radius: 999px; font-weight: 700; color: var(--ink); text-decoration: none; }
+.card .go a:first-child { background: var(--red); color: var(--paper); border-color: var(--red); }
+.notes { border-top: 2px solid var(--ink); padding-top: 20px; color: var(--muted); font-size: 0.95rem; display: grid; gap: 8px; max-width: 80ch; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main" class="wrap">
+  <div class="intro">
+    <h1>Hot Hatch mockups</h1>
+    <p><b>Round 2 is here:</b> <a href="brochure/index.html">four Brochure variations</a> (you picked Brochure).</p>
+    <p>Three whole-site styles from the same theme: same palette, fonts and accessibility rules, different layouts and loudness. Each has a home page and a blog post. Placeholder text and photos (Lorem Picsum) only. Pick one, or mix parts.</p>
+  </div>
+  <ul class="cards">
+    <li class="card">
+      <figure class="art" data-art="brochure" data-style="chips" aria-hidden="true"></figure>
+      <div class="body">
+        <h2>1 · Brochure</h2>
+        <p>An editorial print ad. Long, calm scroll with lots of whitespace.</p>
+        <ul><li>Print-ad hero: one photo, one headline, small columns</li><li>Spec-sheet tables, grille-stripe dividers</li><li>Paint-chip "Now reading"; art: paint chips</li><li>Quietest of the three</li></ul>
+        <div class="go"><a href="1-brochure/index.html">Home page</a><a href="1-brochure/post.html">Blog post</a></div>
+      </div>
+    </li>
+    <li class="card">
+      <figure class="art" data-art="panels" data-style="stripes" aria-hidden="true"></figure>
+      <div class="body">
+        <h2>2 · Panels</h2>
+        <p>The whole home page as one grid of panels. The panel you point at or tab into comes forward; the rest settle back and lose colour.</p>
+        <ul><li>Colour-block panels (blue intro, yellow reading, green links)</li><li>Hard ink shadows, badge numbers</li><li>Easter eggs: plaid lining, dimpled button</li><li>Art: stripes</li></ul>
+        <div class="go"><a href="2-panels/index.html">Home page</a><a href="2-panels/post.html">Blog post</a></div>
+      </div>
+    </li>
+    <li class="card">
+      <figure class="art" data-art="showroom" data-style="grille" aria-hidden="true"></figure>
+      <div class="body">
+        <h2>3 · Showroom</h2>
+        <p>The loudest: a yellow colour-block hero with a big name, then full-width bands. The section you're scrolling through is lit; the others go grey.</p>
+        <ul><li>Sticky badge nav that tracks where you are</li><li>Paint sample strips for "Now reading"</li><li>Art: grille</li><li>Still one focus at a time</li></ul>
+        <div class="go"><a href="3-showroom/index.html">Home page</a><a href="3-showroom/post.html">Blog post</a></div>
+      </div>
+    </li>
+  </ul>
+  <div class="notes">
+    <p><b>Post art:</b> generated from each post's slug, so it's unique and stable. The third post in every list shows the <b>placeholder art</b> used when a post has none. With JavaScript off you see a CSS version of the placeholder (the real build will generate the art at build time instead).</p>
+    <p><b>Accessibility:</b> skip link, landmarks, underlined links, visible focus outline, 44px+ targets, decorative art hidden from screen readers, reduced-motion respected, and the "focus" effects never dim text. Try it with Tab.</p>
+    <p><b>Writing tone:</b> lorem ipsum on purpose. The theme sets the look, not the words.</p>
+  </div>
+</main>
+<script src="shared/art.js"></script>
+</body>
+</html>

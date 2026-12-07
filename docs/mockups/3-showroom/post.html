@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lorem ipsum dolor sit amet · Arul Praveen T</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Archivo:wdth,wght@62..125,400..700&family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400,50;0,9..144,600,50;1,9..144,400,50&display=swap">
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+/* Mockup 3 post: a short full-bleed art band, a display title, then the calm column. */
+.top { background: var(--paper); border-bottom: 2px solid var(--ink); }
+.top .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 14px; padding-bottom: 14px; }
+.roundel { width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: var(--yellow); display: grid; place-items: center; font: 800 0.85rem/1 var(--f-display); text-decoration: none; }
+.band-art { height: clamp(140px, 22vw, 260px); border-bottom: 2px solid var(--ink); }
+.band-art .art { height: 100%; }
+.col { max-width: 68ch; margin: 0 auto; padding: 0 var(--gutter); }
+.post-head { padding: 40px 0 0; }
+.post-head .kicker { font: 600 0.8rem/1 var(--f-spec); font-stretch: 75%; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue); }
+.post-head h1 { font: 800 clamp(1.8rem, 1.2rem + 2.4vw, 3rem)/1.05 var(--f-display); letter-spacing: -0.02em; margin-top: 14px; }
+.post-head .meta { margin-top: 16px; color: var(--muted); font-size: 0.92rem; display: flex; gap: 6px 14px; flex-wrap: wrap; }
+.redline { height: 3px; width: 100%; background: linear-gradient(90deg, var(--red) 0 72px, var(--line) 72px); margin: 28px 0 36px; }
+.post-foot { margin: 64px 0 80px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.post-foot a { min-height: 48px; display: inline-flex; align-items: center; padding: 0 20px; border: 2px solid var(--ink); border-radius: 999px; color: var(--ink); text-decoration: none; font-weight: 700; background: var(--card); box-shadow: 4px 4px 0 var(--ink); }
+</style>
+</head>
+<body>
+<div class="mock-bar"><b>Mockup 3 · Showroom · post</b> <a href="../index.html">All mockups</a> <a href="index.html">Home page in this style</a></div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="roundel" href="index.html" aria-label="Arul Praveen T, home">AP</a>
+  <a href="index.html#writing">← All writing</a>
+</div></header>
+<div class="band-art"><figure class="art" data-art="lorem-ipsum-dolor" data-style="grille" aria-hidden="true"></figure></div>
+<main id="main" class="col">
+  <article>
+    <header class="post-head">
+      <p class="kicker">Lorem · Ipsum</p>
+      <h1>Lorem ipsum dolor sit amet, consectetur</h1>
+      <p class="meta"><span class="spec">12 Nov 2026</span><span>6 min read</span></p>
+      <div class="redline" role="presentation"></div>
+    </header>
+    <div class="prose">
+      <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. <a href="#">Nemo enim ipsam</a> voluptatem quia voluptas sit aspernatur aut odit aut fugit.</p>
+      <p>Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.</p>
+      <h2>Ut enim ad minima veniam</h2>
+      <p>Quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut aliquid ex ea commodi consequatur. Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae consequatur.</p>
+      <ul>
+        <li>At vero eos et accusamus et iusto odio dignissimos</li>
+        <li>Ducimus qui blanditiis praesentium voluptatum deleniti</li>
+        <li>Atque corrupti quos dolores et quas molestias excepturi</li>
+      </ul>
+      <figure>
+        <img src="https://picsum.photos/seed/hh-post-3/1200/750" alt="Placeholder photo for the post" width="1200" height="750" loading="lazy" style="border-radius:16px;border:2px solid var(--ink)">
+        <figcaption>Similique sunt in culpa qui officia deserunt mollitia animi.</figcaption>
+      </figure>
+      <blockquote><p>Temporibus autem quibusdam et aut officiis debitis aut rerum necessitatibus saepe eveniet ut et voluptates repudiandae sint.</p></blockquote>
+      <h2>Itaque earum rerum hic tenetur</h2>
+      <p>Nam libero tempore, cum soluta nobis est eligendi optio cumque nihil impedit quo minus id quod maxime placeat facere possimus.</p>
+      <pre><code>// lorem.ts
+export function ipsum(dolor: string): string {
+  return dolor.split("").reverse().join("");
+}</code></pre>
+      <p>Et harum quidem rerum facilis est et expedita distinctio, <code>cumque()</code> nihil impedit.</p>
+    </div>
+    <nav class="post-foot" aria-label="More posts">
+      <a href="#">← Nemo enim ipsam</a>
+      <a href="#">Ut enim ad minima →</a>
+    </nav>
+  </article>
+</main>
+<script src="../shared/art.js"></script>
+</body>
+</html>

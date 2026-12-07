@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="{{ site.lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{%- set pageTitle = site.name if pageType == "home" else (title + " · " + site.name) %}
+{%- set desc = summary or description or site.description %}
+{%- set url = page.url | absUrl(site.url) %}
+<title>{{ pageTitle }}</title>
+<meta name="description" content="{{ desc }}">
+<meta name="author" content="{{ site.name }}">
+<link rel="canonical" href="{{ url }}">
+<link rel="alternate" type="application/atom+xml" title="Writing · {{ site.name }}" href="/feed.xml">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+<meta property="og:site_name" content="{{ site.name }}">
+<meta property="og:locale" content="{{ site.locale }}">
+<meta property="og:title" content="{{ title if pageType != 'home' else site.name }}">
+<meta property="og:description" content="{{ desc }}">
+<meta property="og:url" content="{{ url }}">
+{%- if pageType == "post" %}
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="{{ page.date | isoDate }}">
+<meta property="article:author" content="{{ '/' | absUrl(site.url) }}">
+{%- else %}
+<meta property="og:type" content="{{ 'profile' if pageType == 'home' else 'website' }}">
+{%- endif %}
+{%- set shareImage = cover or (site.photo if pageType == "home") %}
+{%- if shareImage %}
+<meta property="og:image" content="{{ shareImage | absUrl(site.url) }}">
+<meta name="twitter:card" content="summary_large_image">
+{%- else %}
+<meta name="twitter:card" content="summary">
+{%- endif %}
+{% include "partials/jsonld.njk" %}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+{% include "partials/site-head.njk" %}
+<main id="main">
+{{ content | safe }}
+</main>
+<div class="stripes" aria-hidden="true"></div>
+<footer class="site-foot"><div class="wrap"><p>© {{ build.year }} {{ site.name }}</p><p><a href="/feed.xml">RSS feed</a></p></div></footer>
+{%- if pageType == "home" and playlist.playlists and playlist.playlists.length %}
+<script src="/assets/js/playlist.js" defer></script>
+{%- endif %}
+</body>
+</html>

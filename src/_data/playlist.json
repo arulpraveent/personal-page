@@ -1,0 +1,85 @@
+{
+  "_note": "First playlist is featured with the player; the rest are listed under it. Track names are a few picks, not the whole list.",
+  "playlists": [
+    {
+      "id": "PLampzyzYAGe5v1MmtbFgZAKL_M09bQ5Zd",
+      "name": "word play",
+      "count": 127,
+      "tracks": [
+        {
+          "title": "DOUGHBOY",
+          "artist": "Joey Valence & Brae"
+        },
+        {
+          "title": "UPPERCUTS",
+          "artist": "Terror Reid"
+        },
+        {
+          "title": "Out of My Mind",
+          "artist": "Snak the Ripper"
+        },
+        {
+          "title": "1000 Blunts",
+          "artist": "$uicideboy$"
+        }
+      ]
+    },
+    {
+      "id": "PLampzyzYAGe5a77esHt2bwm3AJOlKViQ2",
+      "name": "Yuvan for life",
+      "count": 189,
+      "tracks": [
+        {
+          "title": "Kannai Vittu",
+          "artist": "Yuvan Shankar Raja"
+        },
+        {
+          "title": "Oru Malayoram",
+          "artist": "Yuvan Shankar Raja"
+        },
+        {
+          "title": "Dei Namma",
+          "artist": "Vijay Yesudas"
+        }
+      ]
+    },
+    {
+      "id": "PLampzyzYAGe41uzqTXFpYg1PWMYc5OZUl",
+      "name": "Ye makes me feel things",
+      "count": 28,
+      "tracks": [
+        {
+          "title": "Come to Life",
+          "artist": "Kanye West"
+        },
+        {
+          "title": "Welcome to Heartbreak",
+          "artist": "Kanye West"
+        },
+        {
+          "title": "Hold My Liquor",
+          "artist": "Kanye West"
+        }
+      ]
+    },
+    {
+      "id": "PLampzyzYAGe6j16Ij3LM-z0lD6hgb6LXU",
+      "name": "Linear Algebra Time",
+      "count": 37,
+      "tracks": [
+        {
+          "title": "Mae",
+          "artist": "Herb Alpert"
+        },
+        {
+          "title": "The Very Thought of You",
+          "artist": "Al Bowlly"
+        },
+        {
+          "title": "Blue Skies",
+          "artist": "Frank Sinatra"
+        }
+      ]
+    }
+  ]
+}

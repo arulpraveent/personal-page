@@ -1,0 +1,30 @@
+---
+layout: layouts/base.njk
+---
+{%- from "partials/macros.njk" import postArt %}
+{%- set bookItem = collections.books | bookForPost(book, page.fileSlug) %}
+<article>
+  <header class="head"><div class="inner">
+    <p class="k caps">Writing</p>
+    <h1>{{ title }}</h1>
+    <p class="meta"><time datetime="{{ page.date | isoDate }}">{{ page.date | dateLong }}</time> · {{ content | readingTime }} read{% if updated %} · updated <time datetime="{{ updated | isoDate }}">{{ updated | dateLong }}</time>{% endif %}</p>
+    {{ postArt(page.fileSlug, art, cover, true) }}
+    {%- if coverCredit %}
+    <p class="credit">Cover: {{ coverCredit | safe }}</p>
+    {%- endif %}
+  </div></header>
+
+  <div class="col">
+    <div class="prose">
+{{ content | safe }}
+    </div>
+    <div class="sign"><span>{{ site.shortName }}</span><span class="roundel" aria-hidden="true">AP</span></div>
+    {%- if bookItem %}
+    <p class="from-book"><b>From the library</b> <a href="/library/#{{ bookItem.page.fileSlug }}">{{ bookItem.data.title }}</a>, by {{ bookItem.data.author }}</p>
+    {%- endif %}
+    <nav class="foot-nav" aria-label="More">
+      <a href="/blog/">← All writing</a>
+      <a href="/">Home</a>
+    </nav>
+  </div>
+</article>

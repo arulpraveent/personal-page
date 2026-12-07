@@ -1,0 +1,10 @@
+<header class="site-head"><div class="wrap">
+  <a class="brand caps" href="/">{{ site.name }}</a>
+  <nav aria-label="Main"><ul>
+  {%- if pageType == "home" %}
+    <li><a href="#career">Career</a></li><li><a href="#writing">Writing</a></li><li><a href="#library">Library</a></li><li><a href="#playlist">Playlists</a></li><li><a href="#elsewhere">Elsewhere</a></li>
+  {%- else %}
+    <li><a href="/blog/"{% if pageType in ["blog", "post"] %} aria-current="{{ 'page' if pageType == 'blog' else 'true' }}"{% endif %}>Writing</a></li><li><a href="/library/"{% if pageType == "library" %} aria-current="page"{% endif %}>Library</a></li><li><a href="/#elsewhere">Elsewhere</a></li>
+  {%- endif %}
+  </ul></nav>
+</div></header>

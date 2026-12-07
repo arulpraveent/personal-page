@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brochure Options</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400,50;0,9..144,600,50;1,9..144,400,50;1,9..144,600,50&display=swap">
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+main { padding-top: 40px; padding-bottom: 72px; display: grid; gap: 48px; }
+h1 { font: 800 clamp(2rem, 1.4rem + 2.4vw, 3rem)/1 var(--f-display); letter-spacing: -0.02em; }
+.intro p { margin-top: 14px; max-width: 74ch; color: var(--muted); }
+.opt { border-top: 2px solid var(--ink); padding-top: 20px; display: grid; gap: 18px; }
+.opt-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px 24px; align-items: start; }
+.opt h2 { font: 800 1.5rem/1.1 var(--f-display); }
+.opt h2 small { font: 600 0.85rem/1 var(--f-ui); color: var(--muted); display: block; margin-bottom: 8px; letter-spacing: 0.08em; text-transform: uppercase; }
+.opt p.pitch { max-width: 70ch; margin-top: 10px; }
+.opt ul.traits { margin: 10px 0 0; padding-left: 1.1em; color: var(--muted); font-size: 0.95rem; columns: 2 22em; }
+.go { display: flex; gap: 10px; flex-wrap: wrap; }
+.go a { min-height: 44px; display: inline-flex; align-items: center; padding: 0 16px; border: 2px solid var(--ink); border-radius: 999px; font-weight: 700; color: var(--ink); text-decoration: none; background: var(--card); }
+.go a:first-child { background: var(--red); color: var(--paper); border-color: var(--red); }
+.refs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+.refs a { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; color: var(--ink); text-decoration: none; height: 100%; }
+.refs img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--line); }
+.refs .cap { padding: 8px 10px 10px; display: grid; gap: 2px; font-size: 0.8rem; }
+.refs .cap b { font-weight: 600; }
+.refs .cap span { color: var(--muted); }
+.refs a:hover b { text-decoration: underline; }
+.refs .broken img { display: none; }
+.pending { color: var(--muted); font-size: 0.9rem; font-style: italic; }
+.back { font-weight: 600; }
+@media (max-width: 640px) { .opt-head { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main" class="wrap">
+  <div class="intro">
+    <a class="back" href="../index.html">← Round 1 mockups</a>
+    <h1 style="margin-top:16px">Brochure options</h1>
+    <p>Round 2. You picked the Brochure style, so here are four variations, each modelled on a different kind of real car brochure. Same palette, fonts, accessibility rules and lorem ipsum; different grid, type treatment, photo handling and density. Each has a home page and a blog post. Under each one are the real brochures and ads it draws from (click to open the source). Pick one, or mix parts.</p>
+  </div>
+
+  <section class="opt" aria-labelledby="o1">
+    <div class="opt-head"><div>
+      <h2 id="o1"><small>B1 · 1970s German / Swiss catalogue</small>Modernist</h2>
+      <p class="pitch">Strict 12-column grid, hairline rules, black-and-white photography, grotesk headlines, and red used once per screen. Section names sit in a left column; content on the right. The quietest and most "designed".</p>
+      <ul class="traits"><li>Wide B&amp;W hero photo, headline + text in grid columns</li><li>Facts grid and career table with thin rules</li><li>Post art in grey until you point at it</li><li>Red only as a small square marker</li></ul>
+    </div><div class="go"><a href="1-modernist/index.html">Home page</a><a href="1-modernist/post.html">Blog post</a></div></div>
+    <ul class="refs" data-set="modernist"></ul>
+  </section>
+
+  <section class="opt" aria-labelledby="o2">
+    <div class="opt-head"><div>
+      <h2 id="o2"><small>B2 · 1980s French brochure</small>French 80s</h2>
+      <p class="pitch">Peugeot 205 / Renault 5 energy: full-bleed colour fields, wide heavy italic capitals, cut-out photos in slanted frames, diagonal section edges and slanted red tabs. The loudest of the four, still one big thing per band.</p>
+      <ul class="traits"><li>Blue hero with a diagonal bottom edge</li><li>Yellow "at a glance" box, colour tiles for reading</li><li>Dark writing band with slanted art</li><li>Tricolour stripe above the footer</li></ul>
+    </div><div class="go"><a href="2-french/index.html">Home page</a><a href="2-french/post.html">Blog post</a></div></div>
+    <ul class="refs" data-set="french"></ul>
+  </section>
+
+  <section class="opt" aria-labelledby="o3">
+    <div class="opt-head"><div>
+      <h2 id="o3"><small>B3 · 1980s–90s Japanese catalogue</small>Japanese catalogue</h2>
+      <p class="pitch">Honda / Toyota / Suzuki catalogues: dense but orderly. Numbered sections, a vertical label in the margin, boxed spec tables, dimension lines around the photo, a colour chart, and small condensed captions everywhere.</p>
+      <ul class="traits"><li>Photo with blue dimension lines</li><li>Numbered key points, boxed tables</li><li>Writing as a numbered index (No. 012)</li><li>Reading as a paint colour chart</li></ul>
+    </div><div class="go"><a href="3-japanese/index.html">Home page</a><a href="3-japanese/post.html">Blog post</a></div></div>
+    <ul class="refs" data-set="japanese"></ul>
+  </section>
+
+  <section class="opt" aria-labelledby="o4">
+    <div class="opt-head"><div>
+      <h2 id="o4"><small>B4 · 1960s long-copy ads</small>Long-copy ad</h2>
+      <p class="pitch">Small-car print ads of the 60s: each section is one "ad page" with a small picture in a lot of white space, a serif headline, three columns of copy and a drop cap. The most typographic; the home page and the blog feel like one thing.</p>
+      <ul class="traits"><li>Small centred photo, big serif headline</li><li>Three columns of text, red drop cap</li><li>Career as margin years + paragraphs</li><li>Initials roundel as the sign-off</li></ul>
+    </div><div class="go"><a href="4-longcopy/index.html">Home page</a><a href="4-longcopy/post.html">Blog post</a></div></div>
+    <ul class="refs" data-set="longcopy"></ul>
+  </section>
+</main>
+<script src="refs.js"></script>
+<script src="../shared/art.js"></script>
+<script>
+(() => {
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const R = window.BROCHURE_REFS || {};
+  document.querySelectorAll(".refs").forEach(ul => {
+    const list = R[ul.dataset.set];
+    if (!list || !list.length) { ul.outerHTML = '<p class="pending">References are still being gathered.</p>'; return; }
+    ul.innerHTML = list.map(r => `<li><a href="${esc(r.u)}" target="_blank" rel="noopener"><img src="${esc(r.i)}" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="cap"><b>${esc(r.t)}</b><span>${esc(r.w)}</span></span></a></li>`).join("");
+  });
+  document.querySelectorAll(".refs img").forEach(img => img.addEventListener("error", () => img.closest("a").classList.add("broken")));
+})();
+</script>
+</body>
+</html>

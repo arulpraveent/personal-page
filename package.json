@@ -1,0 +1,20 @@
+{
+  "name": "personal-page",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Personal site of Arul Praveen T: a home page about me and a blog.",
+  "type": "module",
+  "scripts": {
+    "content": "sh scripts/mount-content.sh",
+    "prestart": "npm run content --silent",
+    "start": "eleventy --serve",
+    "prebuild": "npm run content --silent",
+    "build": "eleventy"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "3.1.8"
+  }
+}

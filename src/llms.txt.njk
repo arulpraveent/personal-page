@@ -1,0 +1,33 @@
+---
+permalink: /llms.txt
+eleventyExcludeFromCollections: true
+---
+# {{ (site.name) | safe }}
+
+> {{ (site.description) | safe }}
+
+I'm an AI consultant (a forward-deployed engineer) based in {{ (site.city) | safe }}, India. This site is my home page and blog: past work written up as posts, notes on the books I read, and a playlist. Every page is plain HTML with schema.org JSON-LD.
+
+## Pages
+
+- [Home]({{ ('/' | absUrl(site.url)) | safe }}): who I am, career, latest writing, library, playlists, links
+- [Writing]({{ ('/blog/' | absUrl(site.url)) | safe }}): all posts, newest first
+- [Library]({{ ('/library/' | absUrl(site.url)) | safe }}): books read, with a short note on each
+- [Feed]({{ ('/feed.xml' | absUrl(site.url)) | safe }}): Atom feed of all posts
+
+## Posts
+{% for post in collections.postsNewest %}
+- [{{ (post.data.title) | safe }}]({{ (post.url | absUrl(site.url)) | safe }}): {{ (post.data.summary) | safe }}
+{%- endfor %}
+
+## Library
+{% for b in collections.books %}
+- [{{ (b.data.title) | safe }}, by {{ (b.data.author) | safe }}]({{ (('/library/#' + b.page.fileSlug) | absUrl(site.url)) | safe }}): {{ (b.content | plain | truncate(200)) | safe }}
+{%- endfor %}
+
+## Elsewhere
+
+- [GitHub]({{ (site.links.github) | safe }})
+{%- if site.links.linkedin %}
+- [LinkedIn]({{ (site.links.linkedin) | safe }})
+{%- endif %}

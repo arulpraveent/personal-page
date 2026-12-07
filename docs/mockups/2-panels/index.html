@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arul Praveen T · Mockup 2: Panels</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Archivo:wdth,wght@62..125,400..700&family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400,50;0,9..144,600,50;1,9..144,400,50&display=swap">
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+/* Mockup 2, Panels: the whole home page on one screen-ish grid.
+   The panel you point at or tab into comes forward; the rest recede (desaturate, settle back).
+   Text never loses contrast when a panel recedes. */
+.site-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding-top: 20px; padding-bottom: 20px; }
+.brand { font: 800 1.05rem/1 var(--f-display); color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; gap: 10px; }
+.brand::before { content: ""; width: 22px; height: 22px; border-radius: 50%; background: var(--red); box-shadow: inset 0 0 0 4px var(--card); outline: 2px solid var(--ink); }
+.site-head nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 6px 18px; flex-wrap: wrap; }
+.site-head nav a { color: var(--ink); font-weight: 600; }
+
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; padding-bottom: 64px; }
+.panel {
+  position: relative; background: var(--card); border: 2px solid var(--ink); border-radius: 14px;
+  padding: clamp(18px, 2.4vw, 28px); display: flex; flex-direction: column; gap: 14px; min-width: 0;
+  transition: transform .25s ease, box-shadow .25s ease, filter .25s ease;
+}
+.panel h2 { font: 800 1.15rem/1.1 var(--f-display); letter-spacing: -0.01em; display: flex; align-items: center; gap: 10px; }
+.mark { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font: 600 0.68rem/1 var(--f-display); background: var(--ink); color: var(--paper); flex: none; }
+
+/* The focus rule. Only when something is actually pointed at or focused. */
+.grid:has(.panel:hover, .panel:focus-within) .panel:not(:hover, :focus-within) { filter: saturate(.2); transform: scale(.985); }
+.panel:hover, .panel:focus-within { transform: translate(-3px, -3px); box-shadow: 6px 6px 0 var(--ink); }
+
+.p-intro { grid-column: span 7; grid-row: span 2; background: var(--blue); color: var(--paper); justify-content: space-between; }
+.p-intro :focus-visible { outline-color: var(--paper); }
+.p-intro .mark { background: var(--paper); color: var(--blue); }
+.p-intro h1 { font: 800 clamp(2.2rem, 1.3rem + 3.6vw, 4rem)/0.98 var(--f-display); letter-spacing: -0.02em; }
+.p-intro p { font-size: 1.08rem; max-width: 48ch; }
+.p-intro a { color: var(--paper); }
+.p-intro .row { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; font-weight: 700; text-decoration: none; border: 2px solid var(--paper); }
+.btn.solid { background: var(--paper); color: var(--blue) !important; }
+
+.p-photo { grid-column: span 5; grid-row: span 2; padding: 0; overflow: hidden; }
+.p-photo img { width: 100%; height: 100%; object-fit: cover; min-height: 280px; }
+
+.p-about { grid-column: span 5; }
+dl.specs { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 0 18px; }
+dl.specs dt, dl.specs dd { margin: 0; padding: 8px 0; border-top: 1px solid var(--line); }
+dl.specs dt { font: 600 0.8rem/1.6 var(--f-spec); font-stretch: 75%; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+
+.p-career { grid-column: span 7; }
+.career { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.career li { display: grid; grid-template-columns: 8.5ch 1fr; gap: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+.career b { display: block; }
+.career span { color: var(--muted); font-size: 0.93rem; }
+
+.p-writing { grid-column: span 8; }
+.posts { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.posts li { display: grid; grid-template-columns: 96px 1fr; gap: 16px; align-items: center; }
+.posts .art { aspect-ratio: 1; border-radius: 10px; border: 2px solid var(--ink); }
+.posts a { font: 600 1.15rem/1.25 var(--f-read); color: var(--ink); text-decoration-color: var(--red); }
+.posts .meta { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
+
+.p-reading { grid-column: span 4; background: var(--yellow); }
+.p-reading .book b { font: 600 1.3rem/1.2 var(--f-read); display: block; }
+.p-reading .book span { font-size: 0.95rem; }
+.bar { height: 12px; border: 2px solid var(--ink); border-radius: 999px; background: var(--card); overflow: hidden; }
+.bar i { display: block; height: 100%; width: 54%; background: var(--ink); }
+.p-reading a { color: var(--ink); font-weight: 700; }
+.p-reading .next { font-size: 0.92rem; }
+
+.p-elsewhere { grid-column: span 6; background: var(--green); overflow: hidden; }
+.p-elsewhere ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.p-elsewhere a { color: var(--ink); font-weight: 700; display: flex; justify-content: space-between; min-height: 40px; align-items: center; border-bottom: 2px solid var(--ink); text-decoration: none; }
+.p-elsewhere a:hover { text-decoration: underline; }
+/* Easter egg: a plaid lining shows when this panel comes into focus. */
+.p-elsewhere::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 0; transition: height .25s ease;
+  background-color: #3A3A40; background-image: repeating-linear-gradient(0deg,transparent 0 6px,rgba(196,40,33,.85) 6px 8px,transparent 8px 14px,rgba(245,238,225,.5) 14px 15px,transparent 15px 20px), repeating-linear-gradient(90deg,transparent 0 6px,rgba(196,40,33,.85) 6px 8px,transparent 8px 14px,rgba(245,238,225,.5) 14px 15px,transparent 15px 20px); }
+.p-elsewhere:hover::after, .p-elsewhere:focus-within::after { height: 12px; }
+
+.p-say { grid-column: span 6; justify-content: center; align-items: flex-start; }
+.dimple { display: inline-flex; align-items: center; min-height: 52px; padding: 0 22px; border-radius: 999px; border: 2px solid var(--ink); color: var(--ink); font-weight: 800; text-decoration: none;
+  background-color: var(--card); background-image: radial-gradient(circle at 45% 40%, rgba(28,27,32,.16) 0 2.4px, transparent 3.2px), radial-gradient(circle at 45% 40%, rgba(28,27,32,.16) 0 2.4px, transparent 3.2px); background-size: 11px 11px; background-position: 0 0, 5.5px 5.5px; }
+.dimple:hover { background-color: var(--yellow); }
+
+footer { padding: 0 0 48px; color: var(--muted); font-size: 0.9rem; }
+
+@media (max-width: 960px) {
+  .p-intro, .p-photo, .p-about, .p-career, .p-writing { grid-column: span 12; grid-row: auto; }
+  .p-reading, .p-elsewhere, .p-say { grid-column: span 6; }
+  .p-photo img { aspect-ratio: 16 / 9; height: auto; }
+}
+@media (max-width: 620px) {
+  .p-reading, .p-elsewhere, .p-say { grid-column: span 12; }
+  .grid:has(.panel:hover, .panel:focus-within) .panel:not(:hover, :focus-within) { transform: none; }
+}
+</style>
+</head>
+<body>
+<div class="mock-bar"><b>Mockup 2 · Panels</b> <a href="../index.html">All mockups</a> <a href="post.html">Blog post in this style</a></div>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="wrap site-head">
+  <a class="brand" href="index.html">Arul Praveen T</a>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#career">Career</a></li>
+      <li><a href="#writing">Writing</a></li>
+      <li><a href="#reading">Now reading</a></li>
+      <li><a href="#elsewhere">Elsewhere</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="wrap grid">
+  <section class="panel p-intro" aria-labelledby="intro-h">
+    <span class="mark" aria-hidden="true">Hi</span>
+    <div>
+      <h1 id="intro-h">Lorem ipsum dolor sit amet.</h1>
+      <p style="margin-top:18px">Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, <a href="#">quis nostrud</a> exercitation.</p>
+    </div>
+    <div class="row">
+      <a class="btn solid" href="#writing">Read the writing</a>
+      <a class="btn" href="#about" style="color:var(--paper)">More about me</a>
+    </div>
+  </section>
+
+  <div class="panel p-photo"><img src="https://picsum.photos/seed/hh-portrait/900/1000" alt="Placeholder portrait photo" width="900" height="1000"></div>
+
+  <section class="panel p-about" id="about" aria-labelledby="about-h">
+    <h2 id="about-h"><span class="mark" aria-hidden="true">01</span>About</h2>
+    <dl class="specs">
+      <dt>Based in</dt><dd>Lorem ipsum, India</dd>
+      <dt>Work</dt><dd>Dolor sit amet consultant</dd>
+      <dt>Off hours</dt><dd>Adipiscing, elit, sed do</dd>
+      <dt>Mornings</dt><dd>Tempor incididunt</dd>
+    </dl>
+  </section>
+
+  <section class="panel p-career" id="career" aria-labelledby="career-h">
+    <h2 id="career-h"><span class="mark" aria-hidden="true">02</span>Career</h2>
+    <ul class="career">
+      <li><span class="spec">2024–now</span><div><b>Lorem ipsum consultant</b><span>Dolor Labs · sit amet consectetur adipiscing</span></div></li>
+      <li><span class="spec">2021–24</span><div><b>Senior dolor engineer</b><span>Amet &amp; Co · ut enim ad minim veniam</span></div></li>
+      <li><span class="spec">2018–21</span><div><b>Software engineer</b><span>Consectetur Systems · duis aute irure</span></div></li>
+    </ul>
+  </section>
+
+  <section class="panel p-writing" id="writing" aria-labelledby="writing-h">
+    <h2 id="writing-h"><span class="mark" aria-hidden="true">03</span>Writing</h2>
+    <ul class="posts">
+      <li><figure class="art" data-art="lorem-ipsum-dolor" data-style="stripes" aria-hidden="true"></figure>
+        <div><a href="post.html">Lorem ipsum dolor sit amet, consectetur</a><p class="meta"><span class="spec">12 Nov 2026</span> · 6 min read</p></div></li>
+      <li><figure class="art" data-art="nemo-enim-ipsam" data-style="stripes" aria-hidden="true"></figure>
+        <div><a href="post.html">Nemo enim ipsam voluptatem quia voluptas</a><p class="meta"><span class="spec">28 Oct 2026</span> · 9 min read</p></div></li>
+      <li><figure class="art" data-art="" aria-hidden="true"></figure>
+        <div><a href="post.html">Ut enim ad minima veniam (placeholder art)</a><p class="meta"><span class="spec">3 Oct 2026</span> · 4 min read</p></div></li>
+    </ul>
+  </section>
+
+  <section class="panel p-reading" id="reading" aria-labelledby="reading-h">
+    <h2 id="reading-h"><span class="mark" aria-hidden="true">04</span>Now reading</h2>
+    <div class="book"><b>Lorem Ipsum</b><span>by Dolor Sitamet</span></div>
+    <div class="bar" role="img" aria-label="About half read"><i></i></div>
+    <p class="next">Up next: <a href="#">Consectetur Adipiscing</a></p>
+  </section>
+
+  <section class="panel p-elsewhere" id="elsewhere" aria-labelledby="elsewhere-h">
+    <h2 id="elsewhere-h"><span class="mark" aria-hidden="true">05</span>Elsewhere</h2>
+    <ul>
+      <li><a href="#">GitHub <span aria-hidden="true">↗</span></a></li>
+      <li><a href="#">LinkedIn <span aria-hidden="true">↗</span></a></li>
+      <li><a href="#">X / Twitter <span aria-hidden="true">↗</span></a></li>
+      <li><a href="#">RSS <span aria-hidden="true">↗</span></a></li>
+    </ul>
+  </section>
+
+  <section class="panel p-say" aria-labelledby="say-h">
+    <h2 id="say-h"><span class="mark" aria-hidden="true">06</span>Say hello</h2>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+    <a class="dimple" href="#">Send an email</a>
+  </section>
+</main>
+
+<footer class="wrap"><p>© 2026 Arul Praveen T · Lorem ipsum dolor sit amet.</p></footer>
+<script src="../shared/art.js"></script>
+</body>
+</html>

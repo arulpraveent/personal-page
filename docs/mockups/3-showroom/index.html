@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arul Praveen T · Mockup 3: Showroom</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Archivo:wdth,wght@62..125,400..700&family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400,50;0,9..144,600,50;1,9..144,400,50&display=swap">
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+/* Mockup 3, Showroom: the loudest of the three, still one focus at a time.
+   A colour-block hero, full-width bands, a sticky badge nav. As you scroll, the
+   section you're in is "lit"; the others' colour drains to grey (text untouched). */
+.hero { background: var(--yellow); position: relative; overflow: hidden; border-bottom: 3px solid var(--ink); }
+.hero::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(100deg, var(--yellow) 30%, rgba(226,194,26,0) 80%), radial-gradient(circle, var(--blue) 2.2px, transparent 2.8px) 0 0 / 10px 10px; opacity: .3; }
+.hero .wrap { position: relative; display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(24px, 4vw, 56px); align-items: center; padding-top: clamp(28px, 5vw, 64px); padding-bottom: clamp(36px, 6vw, 80px); }
+.hero .top { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.roundel { width: 54px; height: 54px; border-radius: 50%; background: var(--ink); color: var(--yellow); display: grid; place-items: center; font: 800 1rem/1 var(--f-display); }
+.hero h1 { font: 800 clamp(2.4rem, 1.2rem + 5vw, 5.4rem)/0.92 var(--f-display); letter-spacing: -0.03em; text-transform: uppercase; }
+.hero p.lede { margin-top: 22px; font-size: 1.15rem; max-width: 42ch; }
+.hero a { color: var(--ink); }
+.hero .row { margin-top: 26px; display: flex; gap: 12px; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 999px; font-weight: 800; text-decoration: none; border: 2px solid var(--ink); }
+.btn.red { background: var(--red); color: var(--paper) !important; border-color: var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+.btn.line { background: var(--card); }
+.photo { position: relative; }
+.photo img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 28px; border: 3px solid var(--ink); }
+.photo .sticker { position: absolute; right: -10px; bottom: 18px; background: var(--green); border: 2px solid var(--ink); border-radius: 999px; padding: 8px 14px; font: 800 0.85rem/1 var(--f-display); transform: rotate(-6deg); }
+
+/* Sticky badge nav */
+.badges { position: sticky; top: 0; z-index: 10; background: var(--paper); border-bottom: 2px solid var(--ink); }
+.badges ul { list-style: none; margin: 0 auto; padding: 10px var(--gutter); max-width: var(--wrap); display: flex; gap: 8px; overflow-x: auto; }
+.badges a { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px 0 6px; border-radius: 999px; border: 2px solid var(--ink); background: var(--card); color: var(--ink); text-decoration: none; font-weight: 700; white-space: nowrap; }
+.badges a i { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font: 600 0.65rem/1 var(--f-display); font-style: normal; background: var(--ink); color: var(--paper); }
+.badges a[aria-current="true"] { background: var(--ink); color: var(--paper); }
+.badges a[aria-current="true"] i { background: var(--red); }
+
+.band { padding: clamp(56px, 8vw, 104px) 0; border-bottom: 2px solid var(--ink); scroll-margin-top: 64px; }
+.band:nth-of-type(even) { background: var(--card); }
+.band .head { display: flex; align-items: center; gap: 16px; margin-bottom: 32px; }
+.band .num { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; font: 800 1rem/1 var(--f-display); color: var(--paper); flex: none; transition: filter .4s ease; }
+.band h2 { font: 800 clamp(1.9rem, 1.2rem + 2.6vw, 3.2rem)/1 var(--f-display); letter-spacing: -0.02em; }
+/* Focus rule on scroll: colour only on the current band. Text is never dimmed. */
+.js-focus .band:not(.is-current) .num, .js-focus .band:not(.is-current) .tint { filter: grayscale(1); }
+.tint { transition: filter .4s ease; }
+
+.about { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(24px, 5vw, 64px); align-items: start; }
+.about .lede { font: 400 1.35rem/1.5 var(--f-read); font-variation-settings: "SOFT" 50; }
+.spec-card { border: 2px solid var(--ink); border-radius: 16px; overflow: hidden; background: var(--card); }
+.spec-card .bar { background: var(--ink); color: var(--paper); padding: 10px 16px; font: 600 0.8rem/1 var(--f-spec); font-stretch: 75%; letter-spacing: 0.1em; text-transform: uppercase; }
+.spec-card dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; }
+.spec-card dt, .spec-card dd { margin: 0; padding: 12px 16px; border-top: 1px solid var(--line); }
+.spec-card dt { font: 600 0.85rem/1.5 var(--f-spec); font-stretch: 75%; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+
+.timeline { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.timeline li { border: 2px solid var(--ink); border-radius: 16px; padding: 18px; background: var(--paper); display: grid; gap: 8px; }
+.timeline .yr { font: 600 1.6rem/1 var(--f-spec); font-stretch: 75%; color: var(--blue); }
+.timeline b { font-size: 1.1rem; }
+.timeline span { color: var(--muted); font-size: 0.95rem; }
+
+.posts { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; }
+.posts li { display: grid; grid-template-columns: 220px 1fr; gap: 24px; align-items: center; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+.posts .art { aspect-ratio: 3 / 2; border-radius: 14px; border: 2px solid var(--ink); }
+.posts a { font: 600 clamp(1.25rem, 1.1rem + 0.6vw, 1.6rem)/1.2 var(--f-read); color: var(--ink); text-decoration-color: var(--red); }
+.posts p { margin-top: 8px; color: var(--muted); }
+
+/* Now reading as paint sample strips */
+.strips { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+.strip { border: 2px solid var(--ink); border-radius: 14px; overflow: hidden; background: var(--card); display: grid; grid-template-rows: 120px auto; }
+.strip .txt { padding: 14px 16px 16px; display: grid; gap: 4px; }
+.strip b { font: 600 1.1rem/1.25 var(--f-read); }
+.strip span { color: var(--muted); font-size: 0.9rem; }
+.strip .code { font: 600 0.8rem/1 var(--f-spec); font-stretch: 75%; letter-spacing: 0.08em; text-transform: uppercase; margin-top: 6px; }
+
+.links { display: flex; flex-wrap: wrap; gap: 12px; }
+.links a { min-height: 56px; display: inline-flex; align-items: center; padding: 0 24px; border: 2px solid var(--ink); border-radius: 999px; background: var(--paper); color: var(--ink); font: 800 1rem/1 var(--f-display); text-decoration: none; box-shadow: 4px 4px 0 var(--ink); }
+.links a:hover { background: var(--yellow); }
+
+footer { padding: 32px 0 56px; color: var(--muted); font-size: 0.9rem; }
+
+@media (max-width: 760px) {
+  .hero .wrap, .about { grid-template-columns: 1fr; }
+  .posts li { grid-template-columns: 1fr; }
+  .photo .sticker { right: 8px; }
+}
+</style>
+</head>
+<body>
+<div class="mock-bar"><b>Mockup 3 · Showroom</b> <a href="../index.html">All mockups</a> <a href="post.html">Blog post in this style</a></div>
+<a class="skip" href="#main">Skip to content</a>
+
+<main id="main">
+<section class="hero" aria-label="Introduction">
+  <div class="wrap">
+    <div class="top">
+      <span class="roundel" aria-hidden="true">AP</span>
+      <a href="#elsewhere">Say hello</a>
+    </div>
+    <div>
+      <h1>Arul<br>Praveen&nbsp;T</h1>
+      <p class="lede">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore.</p>
+      <div class="row">
+        <a class="btn red" href="#writing">Read the writing</a>
+        <a class="btn line" href="#about">About me</a>
+      </div>
+    </div>
+    <div class="photo">
+      <img src="https://picsum.photos/seed/hh-portrait/900/900" alt="Placeholder portrait photo" width="900" height="900">
+      <span class="sticker" aria-hidden="true">Lorem!</span>
+    </div>
+  </div>
+</section>
+
+<nav class="badges" aria-label="Sections">
+  <ul>
+    <li><a href="#about"><i aria-hidden="true">01</i>About</a></li>
+    <li><a href="#career"><i aria-hidden="true">02</i>Career</a></li>
+    <li><a href="#writing"><i aria-hidden="true">03</i>Writing</a></li>
+    <li><a href="#reading"><i aria-hidden="true">04</i>Now reading</a></li>
+    <li><a href="#elsewhere"><i aria-hidden="true">05</i>Elsewhere</a></li>
+  </ul>
+</nav>
+
+  <section class="band" id="about" aria-labelledby="about-h">
+    <div class="wrap">
+      <div class="head"><span class="num" style="background:var(--red)" aria-hidden="true">01</span><h2 id="about-h">About</h2></div>
+      <div class="about">
+        <div>
+          <p class="lede">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus posuere velit aliquet.</p>
+          <p style="margin-top:1em;color:var(--muted)">Cras mattis consectetur purus sit amet fermentum. Donec ullamcorper nulla non metus auctor fringilla.</p>
+        </div>
+        <div class="spec-card">
+          <div class="bar">Specification</div>
+          <dl>
+            <dt>Based in</dt><dd>Lorem ipsum, India</dd>
+            <dt>Work</dt><dd>Dolor sit amet consultant</dd>
+            <dt>Grew up</dt><dd>Consectetur</dd>
+            <dt>Off hours</dt><dd>Adipiscing, elit, sed do</dd>
+            <dt>Mornings</dt><dd>Tempor incididunt ut labore</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="career" aria-labelledby="career-h">
+    <div class="wrap">
+      <div class="head"><span class="num" style="background:var(--blue)" aria-hidden="true">02</span><h2 id="career-h">Career</h2></div>
+      <ol class="timeline">
+        <li><span class="yr">2024–now</span><b>Lorem ipsum consultant</b><span>Dolor Labs · sit amet consectetur adipiscing elit, sed do eiusmod.</span></li>
+        <li><span class="yr">2021–24</span><b>Senior dolor engineer</b><span>Amet &amp; Co · ut enim ad minim veniam, quis nostrud.</span></li>
+        <li><span class="yr">2018–21</span><b>Software engineer</b><span>Consectetur Systems · duis aute irure dolor.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band" id="writing" aria-labelledby="writing-h">
+    <div class="wrap">
+      <div class="head"><span class="num" style="background:var(--red)" aria-hidden="true">03</span><h2 id="writing-h">Writing</h2></div>
+      <ul class="posts">
+        <li><figure class="art tint" data-art="lorem-ipsum-dolor" data-style="grille" aria-hidden="true"></figure>
+          <div><a href="post.html">Lorem ipsum dolor sit amet, consectetur</a><p><span class="spec">12 Nov 2026</span> · 6 min read · Sed ut perspiciatis unde omnis iste natus.</p></div></li>
+        <li><figure class="art tint" data-art="nemo-enim-ipsam" data-style="grille" aria-hidden="true"></figure>
+          <div><a href="post.html">Nemo enim ipsam voluptatem quia voluptas</a><p><span class="spec">28 Oct 2026</span> · 9 min read · Neque porro quisquam est.</p></div></li>
+        <li><figure class="art tint" data-art="" aria-hidden="true"></figure>
+          <div><a href="post.html">Ut enim ad minima veniam (placeholder art)</a><p><span class="spec">3 Oct 2026</span> · 4 min read · Quis autem vel eum iure.</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" id="reading" aria-labelledby="reading-h">
+    <div class="wrap">
+      <div class="head"><span class="num" style="background:var(--green);color:var(--ink)" aria-hidden="true">04</span><h2 id="reading-h">Now reading</h2></div>
+      <ul class="strips">
+        <li class="strip"><div class="tint" style="background:var(--red)"></div><div class="txt"><b>Lorem Ipsum</b><span>Dolor Sitamet</span><span class="code">Reading · p. 212</span></div></li>
+        <li class="strip"><div class="tint" style="background:var(--blue)"></div><div class="txt"><b>Consectetur Adipiscing</b><span>Elit Sed</span><span class="code">Up next</span></div></li>
+        <li class="strip"><div class="tint" style="background:var(--yellow)"></div><div class="txt"><b>Tempor Incididunt</b><span>Ut Labore</span><span class="code">Finished · Oct</span></div></li>
+        <li class="strip"><div class="tint" style="background:var(--green)"></div><div class="txt"><b>Magna Aliqua</b><span>Enim Minim</span><span class="code">Finished · Sep</span></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" id="elsewhere" aria-labelledby="elsewhere-h">
+    <div class="wrap">
+      <div class="head"><span class="num" style="background:var(--blue)" aria-hidden="true">05</span><h2 id="elsewhere-h">Elsewhere</h2></div>
+      <div class="links">
+        <a href="#">GitHub</a><a href="#">LinkedIn</a><a href="#">X / Twitter</a><a href="#">Email</a><a href="#">RSS</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap"><p>© 2026 Arul Praveen T · Lorem ipsum dolor sit amet.</p></footer>
+<script src="../shared/art.js"></script>
+<script>
+// Light up the section you're in (and its badge in the nav). Content is fully readable without this.
+(() => {
+  const bands = [...document.querySelectorAll(".band")];
+  const links = new Map([...document.querySelectorAll(".badges a")].map(a => [a.hash.slice(1), a]));
+  document.documentElement.classList.add("js-focus");
+  const set = id => bands.forEach(b => {
+    const on = b.id === id; b.classList.toggle("is-current", on);
+    const a = links.get(b.id); on ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current");
+  });
+  const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && set(e.target.id)), { rootMargin: "-45% 0px -50% 0px" });
+  bands.forEach(b => io.observe(b));
+  set(bands[0].id);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arul Praveen T</title>
+<meta name="description" content="Arul Praveen T: a tinkerer with a sense of curiosity. AI consultant in Bangalore. Writing, reading, and whatever I'm geeking out on this month.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400,50;0,9..144,600,50;1,9..144,400,50;1,9..144,600,50&display=swap">
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+/* Final sample: B4 Long-copy ad × B2 French 80s.
+   From the long-copy ads: each section is one "ad page" with a serif headline ending in a
+   full stop, columns of copy, a drop cap, lots of space, a small sign-off.
+   From the French brochures: full-bleed colour fields with slanted edges, wide heavy italic
+   capitals for the name and section tabs, cut-out photo in a slanted frame, paint chips,
+   the tricolour stripe. Text is the hero; colour frames it. */
+
+.caps { font-family: var(--f-spec); font-style: italic; font-stretch: 125%; font-weight: 900; text-transform: uppercase; letter-spacing: -0.01em; }
+.serif { font-family: var(--f-read); font-variation-settings: "SOFT" 50; }
+
+/* Placeholders for facts only the owner can fill in */
+.todo { font: 600 0.78em/1 var(--f-ui); font-style: normal; background: var(--yellow); color: var(--ink); padding: 0.2em 0.45em; border-radius: 3px; outline: 1px dashed var(--ink); white-space: nowrap; }
+
+/* Header */
+.site-head { background: var(--ink); color: var(--paper); }
+.site-head .wrap { display: flex; justify-content: space-between; align-items: center; gap: 10px 20px; flex-wrap: wrap; padding-top: 14px; padding-bottom: 14px; }
+.site-head .brand { color: var(--paper); text-decoration: none; font-size: 1.05rem; }
+.site-head ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 2px 18px; flex-wrap: wrap; }
+.site-head nav a { color: var(--paper); font: 700 0.95rem/1 var(--f-ui); text-decoration: none; padding: 9px 0; display: inline-block; border-bottom: 2px solid transparent; }
+.site-head nav a:hover { border-bottom-color: var(--yellow); }
+.site-head :focus-visible, .hero :focus-visible, .writing :focus-visible, footer :focus-visible { outline-color: var(--paper); }
+
+/* Shared "ad page" */
+.ad { max-width: 1000px; margin: 0 auto; padding: clamp(64px, 9vw, 120px) var(--gutter); text-align: center; }
+.tab { display: inline-block; background: var(--red); color: var(--paper); padding: 9px 30px 9px 20px; font-size: clamp(1rem, 0.85rem + 0.6vw, 1.3rem); line-height: 1; clip-path: polygon(0 0, 100% 0, 93% 100%, 0 100%); }
+.ad h2, .ad h1 { font: 600 clamp(2rem, 1.3rem + 2.8vw, 3.4rem)/1.06 var(--f-read); font-variation-settings: "SOFT" 50; letter-spacing: -0.015em; max-width: 20ch; margin: 28px auto 0; }
+.copy { text-align: left; columns: 3 15em; column-gap: 34px; margin-top: 40px; font: 400 1.06rem/1.62 var(--f-read); font-variation-settings: "SOFT" 50; hyphens: auto; }
+.copy p + p { margin-top: 0.9em; }
+.copy > p:first-child::first-letter { font-weight: 600; font-size: 3.2em; float: left; line-height: 0.82; margin: 0.06em 0.08em 0 0; color: var(--red); }
+
+/* Hero: blue field, slanted bottom edge */
+.hero { background: var(--blue); color: var(--paper); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 6vw), 0 100%); padding-bottom: 6vw; }
+.hero a { color: var(--paper); }
+.hero .ad { padding-top: clamp(48px, 7vw, 96px); }
+.cutout { position: relative; width: min(300px, 70%); margin: 0 auto; isolation: isolate; }
+.cutout img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%); }
+.cutout::before { content: ""; position: absolute; inset: 5% -6% -5% 6%; background: var(--red); clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%); z-index: -1; }
+.chips { display: flex; justify-content: center; gap: 8px; margin-top: 26px; }
+.chips i { width: 22px; height: 22px; outline: 2px solid var(--paper); }
+.hero .kicker { margin-top: 30px; color: var(--yellow); font-size: 0.9rem; letter-spacing: 0.04em; }
+.hero h1 { margin-top: 14px; color: var(--paper); font-size: clamp(2.3rem, 1.4rem + 3.6vw, 4.2rem); }
+.hero .copy > p:first-child::first-letter { color: var(--yellow); }
+.signoff { margin-top: 44px; display: flex; justify-content: flex-end; align-items: center; gap: 14px; text-align: right; }
+.signoff p { font: 400 0.95rem/1.35 var(--f-read); font-style: italic; }
+.roundel { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--yellow); color: var(--ink); font: 800 0.85rem/1 var(--f-display); flex: none; }
+
+/* About: at-a-glance box */
+.glance { margin: 48px auto 0; max-width: 640px; background: var(--yellow); padding: 22px 26px 24px; text-align: left; clip-path: polygon(0 0, 100% 0, 100% 100%, 3% 100%); }
+.glance h3 { font-size: 1rem; margin-bottom: 10px; }
+.glance dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 0 20px; }
+.glance dt, .glance dd { margin: 0; padding: 9px 0; border-top: 2px solid var(--ink); }
+.glance dt { font: 800 italic 0.85rem/1.5 var(--f-spec); font-stretch: 110%; text-transform: uppercase; }
+.glance dd { font-family: var(--f-read); }
+
+/* Career: margin years + sentences */
+.ledger { text-align: left; margin: 40px auto 0; max-width: 720px; }
+.ledger > div { display: grid; grid-template-columns: 11ch 1fr; gap: 20px; padding: 18px 0; border-top: 2px solid var(--ink); }
+.ledger .y { font: 900 italic 1rem/1.4 var(--f-spec); font-stretch: 125%; color: var(--blue); }
+.ledger p { font: 400 1.06rem/1.6 var(--f-read); }
+.ledger b { font-weight: 600; }
+.after { margin-top: 28px; font: 400 1rem/1.5 var(--f-read); font-style: italic; color: var(--muted); }
+
+/* Writing: dark band with slanted edges */
+.writing { background: var(--ink); color: var(--paper); clip-path: polygon(0 5vw, 100% 0, 100% calc(100% - 5vw), 0 100%); padding: 5vw 0; }
+.writing .tab { background: var(--yellow); color: var(--ink); }
+.posts { list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; text-align: left; }
+.posts .art { aspect-ratio: 4 / 3; clip-path: polygon(7% 0, 100% 0, 93% 100%, 0 100%); }
+.posts h3 { margin-top: 16px; font: 600 1.3rem/1.25 var(--f-read); }
+.posts h3 a { color: var(--paper); text-decoration-color: var(--yellow); }
+.posts p { margin-top: 8px; font: 400 0.98rem/1.5 var(--f-read); color: #D9D2C5; }
+.posts .meta { font: 600 0.85rem/1 var(--f-spec); font-stretch: 75%; letter-spacing: 0.06em; color: #D9D2C5; }
+.posts .soon h3 { color: #D9D2C5; }
+
+/* Now reading: book as a colour block, copy wraps around it */
+.reading .book { float: left; width: 210px; aspect-ratio: 2 / 3; margin: 6px 30px 14px 0; background: var(--red); color: var(--paper); padding: 18px 16px; display: flex; flex-direction: column; justify-content: space-between; clip-path: polygon(0 0, 100% 0, 90% 100%, 0 100%); shape-outside: polygon(0 0, 100% 0, 90% 100%, 0 100%); shape-margin: 18px; text-align: left; }
+.reading .book b { font-size: 1.5rem; line-height: 1; }
+.reading .book span { font: 400 1rem/1.3 var(--f-read); font-style: italic; }
+.reading .wrapcopy { text-align: left; margin-top: 40px; font: 400 1.12rem/1.65 var(--f-read); font-variation-settings: "SOFT" 50; }
+.reading .wrapcopy p + p { margin-top: 0.9em; }
+.reading .wrapcopy::after { content: ""; display: block; clear: both; }
+.lib-intro { max-width: 56ch; margin: 22px auto 0; font: 400 1.1rem/1.6 var(--f-read); font-style: italic; color: var(--muted); }
+.shelf-label { text-align: left; font-size: 0.85rem; color: var(--blue); margin-top: 44px; }
+.current .wrapcopy { margin-top: 14px; }
+.current h3, .shelf h3 { font-weight: 600; font-size: 1.5rem; line-height: 1.2; }
+.current h3 span, .shelf h3 > span { font-weight: 400; font-style: italic; font-size: 0.7em; color: var(--muted); }
+.from { font: 400 0.95rem/1.5 var(--f-ui); color: var(--muted); }
+.from .spec { color: var(--ink); }
+.shelf { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; text-align: left; }
+.shelf li { display: grid; gap: 10px; align-content: start; padding-top: 16px; border-top: 2px solid var(--ink); }
+.shelf .spine { height: 86px; color: var(--paper); padding: 12px 14px; display: flex; align-items: flex-end; clip-path: polygon(0 0, 100% 0, 95% 100%, 0 100%); }
+.shelf p { font: 400 1.02rem/1.55 var(--f-read); }
+.shelf p.from { font: 400 0.9rem/1.5 var(--f-ui); }
+.all { margin-top: 40px; }
+.go { display: inline-flex; align-items: center; min-height: 52px; padding: 0 30px 0 22px; background: var(--red); color: var(--paper); text-decoration: none; font-size: 1rem; clip-path: polygon(0 0, 100% 0, 93% 100%, 0 100%); }
+.go:focus-visible { outline: none; background: var(--ink); }
+@media (max-width: 760px) { .shelf { grid-template-columns: 1fr; } }
+
+/* Elsewhere: slanted buttons */
+.links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 40px; }
+.links a { min-height: 52px; display: inline-flex; align-items: center; gap: 10px; padding: 0 28px 0 20px; background: var(--blue); color: var(--paper); text-decoration: none; font: 900 italic 1rem/1 var(--f-spec); font-stretch: 125%; text-transform: uppercase; clip-path: polygon(0 0, 100% 0, 92% 100%, 0 100%); }
+.links a:hover { background: var(--red); }
+.links a:focus-visible { outline: none; background: var(--ink); }
+
+/* Playlist: green band with slanted edges. Track names are real HTML text; the
+   YouTube player loads only when asked (privacy, speed, no autoplay). */
+.playlist { background: var(--green); color: var(--ink); clip-path: polygon(0 0, 100% 5vw, 100% 100%, 0 calc(100% - 5vw)); padding: 5vw 0; }
+.playlist .tab { background: var(--ink); color: var(--paper); }
+.playlist :focus-visible { outline-color: var(--ink); }
+.playlist .lead { max-width: 54ch; margin: 22px auto 0; font: 400 1.1rem/1.6 var(--f-read); font-style: italic; }
+.pl { margin-top: 44px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; text-align: left; align-items: start; }
+.player { position: relative; aspect-ratio: 16 / 9; background: var(--ink); color: var(--paper); clip-path: polygon(4% 0, 100% 0, 96% 100%, 0 100%); display: grid; place-items: center; }
+.player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.player .load { display: inline-flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 28px 0 18px; background: var(--red); color: var(--paper); border: 0; cursor: pointer; font: 900 italic 1rem/1 var(--f-spec); font-stretch: 125%; text-transform: uppercase; clip-path: polygon(0 0, 100% 0, 93% 100%, 0 100%); }
+.player .load:focus-visible { outline: 3px solid var(--paper); outline-offset: 3px; }
+.player .load i { width: 0; height: 0; border-left: 14px solid var(--paper); border-top: 9px solid transparent; border-bottom: 9px solid transparent; }
+.player .hint { position: absolute; bottom: 14px; left: 0; right: 0; text-align: center; font: 400 0.85rem/1.3 var(--f-read); font-style: italic; color: #D9D2C5; padding: 0 24px; }
+.pl h3 { font: 600 1.6rem/1.15 var(--f-read); }
+.pl .meta { margin-top: 6px; font: 600 0.85rem/1 var(--f-spec); font-stretch: 75%; letter-spacing: 0.06em; text-transform: uppercase; }
+.tracks { margin: 18px 0 0; padding: 0; list-style: none; counter-reset: t; }
+.tracks li { counter-increment: t; display: grid; grid-template-columns: 2.4em 1fr; gap: 8px; padding: 9px 0; border-top: 2px solid var(--ink); font: 400 1.02rem/1.4 var(--f-read); }
+.tracks li::before { content: counter(t, decimal-leading-zero); font: 900 italic 0.9rem/1.6 var(--f-spec); font-stretch: 125%; }
+.tracks b { font-weight: 600; }
+.pl .open { margin-top: 20px; display: inline-flex; align-items: center; min-height: 48px; padding: 0 26px 0 18px; background: var(--ink); color: var(--paper); text-decoration: none; font: 900 italic 0.95rem/1 var(--f-spec); font-stretch: 125%; text-transform: uppercase; clip-path: polygon(0 0, 100% 0, 93% 100%, 0 100%); }
+.pl .open:focus-visible { outline: none; background: var(--blue); }
+@media (max-width: 760px) { .pl { grid-template-columns: 1fr; } }
+.stripes { height: 18px; background: linear-gradient(180deg, var(--yellow) 0 33%, var(--red) 33% 66%, var(--blue) 66%); }
+footer { background: var(--ink); color: var(--paper); padding: 22px 0 44px; }
+footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font: 400 0.95rem/1.4 var(--f-read); font-style: italic; }
+footer a { color: var(--paper); }
+
+@media (max-width: 760px) {
+  .posts { grid-template-columns: 1fr; }
+  .reading .book { float: none; margin: 0 auto 24px; }
+  .ledger > div { grid-template-columns: 1fr; gap: 4px; }
+}
+</style>
+</head>
+<body>
+<div class="mock-bar"><b>Final sample · Long-copy × French 80s</b> <a href="../brochure/index.html">Brochure options</a> <a href="post.html">Blog post</a> <span>Text is a draft from your profile; yellow boxes are facts only you can fill in.</span></div>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head"><div class="wrap">
+  <a class="brand caps" href="index.html">Arul Praveen T</a>
+  <nav aria-label="Main"><ul>
+    <li><a href="#about">About</a></li><li><a href="#career">Career</a></li><li><a href="#writing">Writing</a></li><li><a href="#library">Library</a></li><li><a href="#playlist">Playlist</a></li><li><a href="#elsewhere">Elsewhere</a></li>
+  </ul></nav>
+</div></header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="ad">
+      <div class="cutout"><img src="https://picsum.photos/seed/hh-portrait/600/750" alt="Arul Praveen T (placeholder photo until a real one is added)" width="600" height="750"></div>
+      <div class="chips" aria-hidden="true"><i style="background:var(--red)"></i><i style="background:var(--yellow)"></i><i style="background:var(--green)"></i><i style="background:var(--paper)"></i></div>
+      <p class="kicker caps">Bangalore · AI consultant</p>
+      <h1 id="hero-h">A tinkerer with a sense of curiosity.</h1>
+      <div class="copy">
+        <p>Hi, I'm Arul. I work as an AI consultant, a forward-deployed engineer if you like job titles. In practice that means sitting with a team, finding the part of their work where AI actually helps, and building it with them until it holds up in real use.</p>
+        <p>I grew up in Coimbatore and live in Bangalore, a city I'm slowly starting to love. I like cities with good connections and I'm not a beach person. I'm a morning person. Sundays are coffee and a book, and that's the whole plan.</p>
+        <p>This site is where I write about things I've worked on, what I'm reading, and whatever I'm geeking out on this month. That changes a lot. <a href="#writing">The writing is down here</a>, and I'm always happy to <a href="#elsewhere">hear from you</a>.</p>
+      </div>
+      <div class="signoff"><p>Arul Praveen T<br>Bangalore</p><span class="roundel" aria-hidden="true">AP</span></div>
+    </div>
+  </section>
+
+  <section class="ad" id="about" aria-labelledby="about-h">
+    <span class="tab caps">01 · About</span>
+    <h2 id="about-h">Quirky, nerdy, and could probably get out more.</h2>
+    <div class="copy">
+      <p>My friends would describe me the same way, so at least it's consistent. I geek out on a lot of things, and the list never stays still for long. Right now it's builder games: Cities: Skylines, Planet Zoo, anything that lets me build a thing and watch it run. Skyrim, always.</p>
+      <p>One Piece is the greatest of all time and Bleach is fantastic. I used to be a romcom person; this year it was Gladiator, which is now very close to my heart, and Lord of the Rings never really left. For laughs it's Brooklyn Nine-Nine, Silicon Valley and Modern Family.</p>
+      <p>Music is a moving target: Sai Abhyankkar lately, a lot of Kanye this year, rock and metal sometimes, and "Enter the Ninja" whenever I need it. I also just bought a bike, mostly for the people who ride and partly to see where it goes.</p>
+    </div>
+    <div class="glance">
+      <h3 class="caps">At a glance</h3>
+      <dl>
+        <dt>Based in</dt><dd>Bangalore</dd>
+        <dt>Grew up</dt><dd>Coimbatore</dd>
+        <dt>Work</dt><dd>AI consultant, forward-deployed engineer</dd>
+        <dt>Mornings</dt><dd>Coffee first, then everything else</dd>
+        <dt>Reading</dt><dd>Accelerando, by Charles Stross</dd>
+        <dt>New</dt><dd>A bike</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="ad" id="career" aria-labelledby="career-h" style="padding-top:0">
+    <span class="tab caps">02 · Career</span>
+    <h2 id="career-h">The work, briefly.</h2>
+    <div class="ledger">
+      <div><span class="y"><span class="todo">year</span>–now</span><p><b>AI consultant, forward-deployed engineer, <span class="todo">company</span>.</b> Working inside client teams to find where AI is genuinely useful, then building it with them. <span class="todo">one line on what you do there</span></p></div>
+      <div><span class="y"><span class="todo">years</span></span><p><b><span class="todo">role</span>, <span class="todo">company</span>.</b> <span class="todo">one or two sentences</span></p></div>
+      <div><span class="y"><span class="todo">years</span></span><p><b><span class="todo">role</span>, <span class="todo">company</span>.</b> <span class="todo">one or two sentences</span></p></div>
+    </div>
+    <p class="after">The longer stories of past work are written up as posts.</p>
+  </section>
+
+  <section class="writing" id="writing" aria-labelledby="writing-h">
+    <div class="ad">
+      <span class="tab caps">03 · Writing</span>
+      <h2 id="writing-h">Notes from the workbench.</h2>
+      <ul class="posts">
+        <li><figure class="art" data-art="building-this-site-slowly" data-style="stripes" aria-hidden="true"></figure>
+          <p class="meta" style="margin-top:16px">3 Dec 2026 · 5 min</p>
+          <h3><a href="post.html">Building this site, slowly</a></h3>
+          <p>A cockpit, a city map, a mind upload, and why I ended up with a car brochure.</p></li>
+        <li class="soon"><figure class="art" data-art="" aria-hidden="true"></figure>
+          <p class="meta" style="margin-top:16px">Coming up</p>
+          <h3><span class="todo">a past-work write-up</span></h3>
+          <p>The first story from the career section.</p></li>
+        <li class="soon"><figure class="art" data-art="" aria-hidden="true"></figure>
+          <p class="meta" style="margin-top:16px">Coming up</p>
+          <h3><span class="todo">a reading note</span></h3>
+          <p>What Accelerando did to my head.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="ad reading" id="library" aria-labelledby="library-h">
+    <span class="tab caps">04 · Library</span>
+    <h2 id="library-h">Books, and what they left behind.</h2>
+    <p class="lib-intro">I read five or six books a year, slowly, mostly on Sunday mornings with a coffee. Each one gets a small note here, and a link when it turned into something I wrote.</p>
+
+    <article class="current" aria-labelledby="cur-h">
+      <p class="shelf-label caps">On the desk now</p>
+      <div class="wrapcopy">
+        <div class="book" aria-hidden="true"><b class="caps">Accel&shy;erando</b><span>Charles Stross</span></div>
+        <h3 id="cur-h" class="serif">Accelerando <span>by Charles Stross</span></h3>
+        <p>The sci-fi that rewired my head. Uploaded minds, forked copies of yourself running errands, an exocortex doing half your thinking, and an economy that outgrows the people in it. Dense, funny and a little exhausting, in the best way.</p>
+        <p class="from"><span class="spec">Reading</span> · From the blog: <span class="todo">post, once written</span></p>
+      </div>
+    </article>
+
+    <p class="shelf-label caps" style="margin-top:56px">Recently on the shelf</p>
+    <ul class="shelf">
+      <li><div class="spine" style="background:var(--blue)" aria-hidden="true"><b class="caps"><span class="todo">title</span></b></div>
+        <h3 class="serif"><span class="todo">book title</span> <span>by <span class="todo">author</span></span></h3>
+        <p><span class="todo">a line or two: what stayed with you</span></p>
+        <p class="from"><span class="spec">Finished · <span class="todo">month</span></span> · From the blog: <a href="post.html"><span class="todo">post written from it</span></a></p></li>
+      <li><div class="spine" style="background:var(--green)" aria-hidden="true"><b class="caps"><span class="todo">title</span></b></div>
+        <h3 class="serif"><span class="todo">book title</span> <span>by <span class="todo">author</span></span></h3>
+        <p><span class="todo">a line or two: what stayed with you</span></p>
+        <p class="from"><span class="spec">Finished · <span class="todo">month</span></span></p></li>
+      <li><div class="spine" style="background:var(--yellow);color:var(--ink)" aria-hidden="true"><b class="caps"><span class="todo">title</span></b></div>
+        <h3 class="serif"><span class="todo">book title</span> <span>by <span class="todo">author</span></span></h3>
+        <p><span class="todo">a line or two: what stayed with you</span></p>
+        <p class="from"><span class="spec">Finished · <span class="todo">month</span></span></p></li>
+    </ul>
+    <p class="all"><a class="go caps" href="library.html">The whole library</a></p>
+  </section>
+
+  <section class="playlist" id="playlist" aria-labelledby="pl-h">
+    <div class="ad">
+      <span class="tab caps">05 · Playlist</span>
+      <h2 id="pl-h">On repeat.</h2>
+      <p class="lead">What I'm listening to lately. It never settles for long.</p>
+      <div class="pl">
+        <div class="player" data-list="PLAYLIST_ID">
+          <button class="load" type="button" aria-describedby="pl-hint"><i aria-hidden="true"></i>Load the player</button>
+          <p class="hint" id="pl-hint">Loads YouTube Music's player. Nothing plays until you press play.</p>
+        </div>
+        <div>
+          <h3><span class="todo">playlist name</span></h3>
+          <p class="meta"><span class="todo">n</span> tracks · updated <span class="todo">month</span></p>
+          <ol class="tracks" aria-label="Some of the tracks">
+            <li><span><b>Enter the Ninja</b> · Die Antwoord</span></li>
+            <li><span><b><span class="todo">track</span></b> · Sai Abhyankkar</span></li>
+            <li><span><b><span class="todo">track</span></b> · Kanye West</span></li>
+            <li><span><b><span class="todo">track</span></b> · <span class="todo">artist</span></span></li>
+          </ol>
+          <a class="open" href="https://music.youtube.com/playlist?list=PLAYLIST_ID">Open in YouTube Music</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ad" id="elsewhere" aria-labelledby="elsewhere-h">
+    <span class="tab caps">06 · Elsewhere</span>
+    <h2 id="elsewhere-h">Say hello.</h2>
+    <div class="links">
+      <a href="https://github.com/arulpraveent">GitHub</a>
+      <a href="#">LinkedIn <span class="todo">link</span></a>
+      <a href="#">Email <span class="todo">address</span></a>
+      <a href="#">RSS</a>
+    </div>
+  </section>
+</main>
+
+<div class="stripes" role="presentation"></div>
+<footer><div class="wrap"><p>© 2026 Arul Praveen T</p><p>Built by hand, step by step.</p></div></footer>
+<script src="../shared/art.js"></script>
+<script>
+// Click-to-load player: no YouTube requests until the visitor asks for it.
+document.querySelectorAll(".player").forEach(box => box.querySelector(".load").addEventListener("click", () => {
+  const id = box.dataset.list;
+  if (!id || id === "PLAYLIST_ID") { box.querySelector(".hint").textContent = "Mockup: add your YouTube Music playlist ID to load the player."; return; }
+  box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=${encodeURIComponent(id)}" title="Playlist player" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
+  box.querySelector("iframe").focus();
+}));
+</script>
+</body>
+</html>

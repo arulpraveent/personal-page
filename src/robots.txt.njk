@@ -1,0 +1,9 @@
+---
+permalink: /robots.txt
+eleventyExcludeFromCollections: true
+---
+# Everything here is public and meant to be read, by people and by crawlers.
+User-agent: *
+Allow: /
+
+Sitemap: {{ '/sitemap.xml' | absUrl(site.url) | safe }}

@@ -1,0 +1,35 @@
+---
+layout: layouts/base.njk
+permalink: /blog/
+pageType: blog
+title: Writing
+description: Everything I've written, newest first. Past work, books, and whatever I'm geeking out on.
+---
+{%- from "partials/macros.njk" import postArt %}
+<header class="head"><div class="inner">
+  <p class="k caps">02 · Writing</p>
+  <h1>Notes from the workbench.</h1>
+  <p class="intro">Past work written up properly, notes from books, and whatever I'm geeking out on. Newest first. There's also an <a href="/feed.xml">RSS feed</a>.</p>
+</div></header>
+
+<div class="list">
+  {%- for group in collections.postsNewest | byYear %}
+  <section class="year" aria-labelledby="y-{{ group.year }}">
+    <h2 id="y-{{ group.year }}" class="caps">{{ group.year }}</h2>
+    <ul class="entries">
+      {%- for post in group.items %}
+      <li>
+        {{ postArt(post.page.fileSlug, post.data.art, post.data.cover) }}
+        <div>
+          <p class="meta"><time datetime="{{ post.date | isoDate }}">{{ post.date | dateShort }}</time> · {{ post.content | readingTime }}</p>
+          <h3><a href="{{ post.url }}">{{ post.data.title }}</a></h3>
+          <p class="sum">{{ post.data.summary }}</p>
+        </div>
+      </li>
+      {%- endfor %}
+    </ul>
+  </section>
+  {%- else %}
+  <p class="empty">The first posts are on their way.</p>
+  {%- endfor %}
+</div>

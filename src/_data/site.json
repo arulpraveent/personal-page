@@ -1,0 +1,16 @@
+{
+  "name": "Arul Praveen T",
+  "shortName": "Arul",
+  "url": "https://arulpraveent.com",
+  "lang": "en",
+  "locale": "en_IN",
+  "city": "Bangalore",
+  "jobTitle": "AI consultant",
+  "description": "Arul Praveen T, a forward-deployed engineer in Bangalore. Writing, reading, and whatever I'm geeking out on this month.",
+  "photo": "/assets/img/arul.jpg",
+  "links": {
+    "github": "https://github.com/arulpraveent",
+    "linkedin": "https://www.linkedin.com/in/arul-praveen-t-3b8b55198",
+    "email": "recruitarulpraveent@gmail.com"
+  }
+}

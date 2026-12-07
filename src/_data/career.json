@@ -1,0 +1,16 @@
+[
+  {
+    "years": "2026",
+    "until": "now",
+    "role": "Forward-deployed engineer",
+    "company": "Realfast",
+    "line": "I'm trying to make LLMs do my job."
+  },
+  {
+    "years": "2020",
+    "role": "Co-founder",
+    "company": "DeepVision Tech",
+    "line": "An accessibility startup, and I was the tech person. I built <a href=\"https://letstalksign.org/lts/products/liapporg.php\">Let's Talk Sign</a>, which interprets any digital content into sign language and sign language into any output format, and its Android app, with 10,000+ downloads on the Play Store.",
+    "until": "2026"
+  }
+]

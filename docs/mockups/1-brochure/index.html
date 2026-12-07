@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arul Praveen T · Mockup 1: Brochure</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Archivo:wdth,wght@62..125,400..700&family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400,50;0,9..144,600,50;1,9..144,400,50&display=swap">
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+/* Mockup 1, Brochure: an editorial print ad. Long scroll, generous whitespace,
+   spec-sheet tables, grille-stripe dividers. The calmest of the three. */
+.site-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding-top: 22px; padding-bottom: 22px; }
+.brand { font: 800 1.05rem/1 var(--f-display); letter-spacing: -0.01em; color: var(--ink); text-decoration: none; }
+.site-head nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 6px 20px; flex-wrap: wrap; }
+.site-head nav a { color: var(--ink); font-weight: 600; text-decoration: none; padding: 6px 0; display: inline-block; border-bottom: 2px solid transparent; }
+.site-head nav a:hover { border-bottom-color: var(--red); }
+
+.stripe { height: 34px; background: linear-gradient(180deg, transparent 0 44%, var(--red) 44% 56%, transparent 56%), repeating-linear-gradient(180deg, var(--ink) 0 6px, #34333A 6px 8px); }
+
+/* Hero: print-ad layout. One photo, one headline, small body columns. */
+.hero { display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(24px, 4vw, 56px); align-items: end; padding-top: clamp(24px, 4vw, 48px); padding-bottom: clamp(40px, 6vw, 72px); }
+.hero img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 4px; }
+.hero .eyebrow { font: 600 0.8rem/1 var(--f-ui); letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue); }
+.hero h1 { font: 800 clamp(2.2rem, 1.2rem + 4.2vw, 4.4rem)/0.98 var(--f-display); letter-spacing: -0.02em; margin: 14px 0 26px; }
+.hero h1 span { color: var(--red); }
+.cols { columns: 2 14ch; column-gap: 24px; font-size: 0.95rem; color: var(--ink); }
+.cols p + p { margin-top: 0.8em; }
+.hero .cta { margin-top: 28px; display: flex; gap: 12px; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; font-weight: 700; text-decoration: none; border: 2px solid var(--ink); }
+.btn.primary { background: var(--red); color: var(--paper); border-color: var(--red); }
+.btn.ghost { color: var(--ink); }
+
+section.block { padding: clamp(48px, 7vw, 88px) 0; border-top: 1px solid var(--line); }
+.block-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 28px; }
+.badge { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font: 600 0.8rem/1 var(--f-display); background: var(--ink); color: var(--paper); transform: translateY(6px); }
+.block h2 { font: 800 clamp(1.6rem, 1.2rem + 1.6vw, 2.4rem)/1.05 var(--f-display); letter-spacing: -0.01em; color: var(--blue); }
+
+/* Spec sheet */
+.about { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(24px, 5vw, 72px); }
+.about .lede { font: 400 1.3rem/1.5 var(--f-read); font-variation-settings: "SOFT" 50; }
+.about .lede + p { margin-top: 1em; color: var(--muted); }
+dl.specs { margin: 0; display: grid; grid-template-columns: max-content 1fr; border-top: 2px solid var(--ink); }
+dl.specs dt, dl.specs dd { margin: 0; padding: 12px 0; border-bottom: 1px solid var(--line); }
+dl.specs dt { font-family: var(--f-spec); font-stretch: 75%; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.85rem; color: var(--muted); padding-right: 28px; }
+dl.specs dd { font-weight: 500; }
+
+/* Career: a brochure "model history" table */
+table.career { width: 100%; border-collapse: collapse; }
+table.career th { text-align: left; font: 600 0.8rem/1 var(--f-spec); font-stretch: 75%; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); padding: 0 0 10px; border-bottom: 2px solid var(--ink); }
+table.career td { padding: 16px 16px 16px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.career td:first-child { width: 9ch; white-space: nowrap; }
+table.career .role { font-weight: 700; }
+table.career .where { color: var(--muted); font-size: 0.95rem; }
+
+/* Writing */
+.posts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px; }
+.posts .art { aspect-ratio: 3 / 2; border-radius: 4px; }
+.posts h3 { font: 600 1.3rem/1.25 var(--f-read); margin: 14px 0 6px; }
+.posts h3 a { color: var(--ink); text-decoration-color: var(--red); }
+.posts .meta { font-size: 0.85rem; color: var(--muted); }
+.posts p { margin-top: 8px; color: var(--ink); font-size: 0.98rem; }
+.all { margin-top: 28px; display: inline-block; font-weight: 700; }
+
+/* Now reading: paint chips */
+.chips { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; }
+.chip { background: var(--card); border: 2px solid var(--ink); border-radius: 6px; overflow: hidden; }
+.chip .swatch { height: 92px; }
+.chip .txt { padding: 12px 14px 14px; }
+.chip b { display: block; font: 600 1.05rem/1.25 var(--f-read); }
+.chip span { font-size: 0.88rem; color: var(--muted); }
+.chip .progress { margin-top: 10px; font-size: 0.8rem; color: var(--ink); }
+
+/* Elsewhere */
+.elsewhere { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px; }
+.elsewhere a { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 18px 0 8px; border: 2px solid var(--ink); border-radius: 999px; color: var(--ink); text-decoration: none; font-weight: 700; background: var(--card); }
+.elsewhere a:hover { background: var(--yellow); }
+.elsewhere i { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font: 600 0.7rem/1 var(--f-display); font-style: normal; background: var(--ink); color: var(--paper); }
+
+footer { padding: 36px 0 60px; color: var(--muted); font-size: 0.9rem; }
+footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+@media (max-width: 760px) {
+  .hero, .about { grid-template-columns: 1fr; }
+  .hero img { aspect-ratio: 4 / 3; }
+}
+</style>
+</head>
+<body>
+<div class="mock-bar"><b>Mockup 1 · Brochure</b> <a href="../index.html">All mockups</a> <a href="post.html">Blog post in this style</a></div>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="wrap site-head">
+  <a class="brand" href="index.html">Arul Praveen T</a>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#career">Career</a></li>
+      <li><a href="#writing">Writing</a></li>
+      <li><a href="#reading">Now reading</a></li>
+      <li><a href="#elsewhere">Elsewhere</a></li>
+    </ul>
+  </nav>
+</header>
+<div class="stripe" role="presentation"></div>
+
+<main id="main">
+  <div class="wrap hero">
+    <img src="https://picsum.photos/seed/hh-portrait/900/1100" alt="Placeholder portrait photo" width="900" height="1100">
+    <div>
+      <p class="eyebrow">Lorem ipsum · Bangalore</p>
+      <h1>Lorem ipsum dolor <span>sit amet.</span></h1>
+      <div class="cols">
+        <p>Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation.</p>
+        <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat.</p>
+      </div>
+      <div class="cta">
+        <a class="btn primary" href="#writing">Read the writing</a>
+        <a class="btn ghost" href="#elsewhere">Say hello</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="block" id="about" aria-labelledby="about-h">
+    <div class="wrap">
+      <div class="block-head"><span class="badge" aria-hidden="true">01</span><h2 id="about-h">About</h2></div>
+      <div class="about">
+        <div>
+          <p class="lede">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus posuere velit aliquet.</p>
+          <p>Cras mattis consectetur purus sit amet fermentum. Donec ullamcorper nulla non metus auctor fringilla. Maecenas faucibus mollis interdum.</p>
+        </div>
+        <dl class="specs">
+          <dt>Based in</dt><dd>Lorem ipsum, India</dd>
+          <dt>Work</dt><dd>Dolor sit amet consultant</dd>
+          <dt>Grew up</dt><dd>Consectetur</dd>
+          <dt>Off hours</dt><dd>Adipiscing, elit, sed do eiusmod</dd>
+          <dt>Mornings</dt><dd>Tempor incididunt ut labore</dd>
+          <dt>Currently</dt><dd>Magna aliqua, ut enim ad minim</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="career" aria-labelledby="career-h">
+    <div class="wrap">
+      <div class="block-head"><span class="badge" aria-hidden="true">02</span><h2 id="career-h">Career</h2></div>
+      <table class="career">
+        <thead><tr><th scope="col">Years</th><th scope="col">Role</th></tr></thead>
+        <tbody>
+          <tr><td class="spec">2024–now</td><td><div class="role">Lorem ipsum consultant</div><div class="where">Dolor Labs · Sit amet consectetur adipiscing elit, sed do eiusmod tempor.</div></td></tr>
+          <tr><td class="spec">2021–24</td><td><div class="role">Senior dolor engineer</div><div class="where">Amet &amp; Co · Ut enim ad minim veniam, quis nostrud exercitation ullamco.</div></td></tr>
+          <tr><td class="spec">2018–21</td><td><div class="role">Software engineer</div><div class="where">Consectetur Systems · Duis aute irure dolor in reprehenderit.</div></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="block" id="writing" aria-labelledby="writing-h">
+    <div class="wrap">
+      <div class="block-head"><span class="badge" aria-hidden="true">03</span><h2 id="writing-h">Writing</h2></div>
+      <ul class="posts">
+        <li><figure class="art" data-art="lorem-ipsum-dolor" data-style="chips" aria-hidden="true"></figure>
+          <h3><a href="post.html">Lorem ipsum dolor sit amet, consectetur</a></h3>
+          <p class="meta"><span class="spec">12 Nov 2026</span> · 6 min read</p>
+          <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque.</p></li>
+        <li><figure class="art" data-art="nemo-enim-ipsam" data-style="chips" aria-hidden="true"></figure>
+          <h3><a href="post.html">Nemo enim ipsam voluptatem quia voluptas</a></h3>
+          <p class="meta"><span class="spec">28 Oct 2026</span> · 9 min read</p>
+          <p>Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur.</p></li>
+        <li><figure class="art" data-art="" aria-hidden="true"></figure>
+          <h3><a href="post.html">Ut enim ad minima veniam (no art yet: placeholder)</a></h3>
+          <p class="meta"><span class="spec">3 Oct 2026</span> · 4 min read</p>
+          <p>Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil.</p></li>
+      </ul>
+      <a class="all" href="post.html">All posts</a>
+    </div>
+  </section>
+
+  <section class="block" id="reading" aria-labelledby="reading-h">
+    <div class="wrap">
+      <div class="block-head"><span class="badge" aria-hidden="true">04</span><h2 id="reading-h">Now reading</h2></div>
+      <ul class="chips">
+        <li class="chip"><div class="swatch" style="background:var(--red)"></div><div class="txt"><b>Lorem Ipsum</b><span>Dolor Sitamet</span><p class="progress spec">Page 212 of 390</p></div></li>
+        <li class="chip"><div class="swatch" style="background:var(--blue)"></div><div class="txt"><b>Consectetur Adipiscing</b><span>Elit Sed</span><p class="progress spec">Just started</p></div></li>
+        <li class="chip"><div class="swatch" style="background:var(--yellow)"></div><div class="txt"><b>Tempor Incididunt</b><span>Ut Labore</span><p class="progress spec">Finished in October</p></div></li>
+        <li class="chip"><div class="swatch" style="background:var(--green)"></div><div class="txt"><b>Magna Aliqua</b><span>Enim Minim</span><p class="progress spec">Up next</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" id="elsewhere" aria-labelledby="elsewhere-h">
+    <div class="wrap">
+      <div class="block-head"><span class="badge" aria-hidden="true">05</span><h2 id="elsewhere-h">Elsewhere</h2></div>
+      <ul class="elsewhere">
+        <li><a href="#"><i aria-hidden="true">GH</i>GitHub</a></li>
+        <li><a href="#"><i aria-hidden="true">IN</i>LinkedIn</a></li>
+        <li><a href="#"><i aria-hidden="true">X</i>X / Twitter</a></li>
+        <li><a href="#"><i aria-hidden="true">@</i>Email</a></li>
+        <li><a href="#"><i aria-hidden="true">RSS</i>RSS feed</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<div class="stripe" role="presentation"></div>
+<footer><div class="wrap"><p>© 2026 Arul Praveen T</p><p>Lorem ipsum dolor sit amet.</p></div></footer>
+<script src="../shared/art.js"></script>
+</body>
+</html>

@@ -2,3 +2,12 @@ node_modules/
 dist/
 .DS_Store
 .env*
+
+# Content is mounted in at build time (scripts/mount-content.sh), never committed
+src/blog/posts
+src/library/books
+.writing/
+
+# Personal interview notes: kept on the owner's machine, never published (2026-12-07)
+docs/reference/about-me.md
+docs/moodboard/inbox.md

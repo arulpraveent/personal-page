@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mood Board Options</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=Jost:wght@500&family=Courier+Prime&family=Alegreya:wght@400&family=Tomorrow:wght@400;500;600&family=JetBrains+Mono&family=Michroma&family=Newsreader:opsz,wght@6..72,400&family=Unbounded:wght@700;800&family=Archivo:wdth,wght@62..125,400..900&family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Fraunces:opsz,wght,SOFT@9..144,400,50..100;9..144,600,50..100&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Board chrome is neutral grey so the three options are judged on their own. Each option renders on its own ground. */
+:root { --bg: #E9E9E7; --fg: #1B1C1E; --muted: #5E6166; --line: #CFCFCB; --ui: "Inter", system-ui, sans-serif; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.5 var(--ui); padding: 32px max(16px, 3vw) 80px; }
+.wrap { max-width: 1240px; margin: 0 auto; display: grid; gap: 40px; }
+header h1 { margin: 0 0 8px; font-size: clamp(26px, 3.4vw, 38px); letter-spacing: -0.01em; }
+header p { margin: 0; color: var(--muted); max-width: 70ch; }
+.eyebrow { font: 500 11px/1 var(--ui); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+
+.overview { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.ov { border-radius: 12px; padding: 20px; display: grid; gap: 12px; text-decoration: none; border: 1px solid rgba(0,0,0,.08); }
+.ov .l { font-weight: 600; font-size: 13px; opacity: .7; }
+.ov h2 { margin: 0; font-size: 22px; line-height: 1.15; }
+.ov p { margin: 0; font-size: 14px; opacity: .85; }
+.strip { display: flex; height: 26px; border-radius: 4px; overflow: hidden; }
+.strip i { flex: 1; }
+
+section.opt { border-radius: 16px; padding: clamp(20px, 3.5vw, 44px); display: grid; gap: 32px; border: 1px solid rgba(0,0,0,.1); }
+.opt-head { display: grid; gap: 10px; max-width: 80ch; }
+.opt-head .big { font-size: clamp(30px, 4.4vw, 52px); line-height: 1; margin: 0; letter-spacing: -0.01em; }
+.opt-head p { margin: 0; font-size: 17px; }
+.opt-head .why { color: var(--o-muted); font-size: 15px; }
+.kw { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.kw li { font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--o-line); }
+
+.collage { columns: 4 220px; column-gap: 12px; }
+.ref { break-inside: avoid; margin: 0 0 12px; background: var(--o-card); border: 1px solid var(--o-line); border-radius: 8px; overflow: hidden; display: block; color: inherit; text-decoration: none; }
+.ref img { display: block; width: 100%; height: auto; background: var(--o-line); min-height: 60px; }
+.ref .cap { padding: 8px 10px 10px; display: grid; gap: 2px; }
+.ref .cap b { font-size: 13px; font-weight: 600; }
+.ref .cap span { font-size: 12px; color: var(--o-muted); }
+.ref.broken img { display: none; }
+.ref.broken .cap::before { content: "image didn't load; open the link"; font-size: 11px; color: var(--o-muted); }
+
+.grid2 { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+.panel { background: var(--o-card); border: 1px solid var(--o-line); border-radius: 10px; padding: 18px; display: grid; gap: 14px; align-content: start; min-width: 0; }
+.panel h3 { margin: 0; font: 600 12px/1 var(--ui); letter-spacing: .12em; text-transform: uppercase; color: var(--o-muted); }
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; }
+.sw { display: grid; gap: 4px; font-size: 12px; }
+.sw i { height: 54px; border-radius: 6px; border: 1px solid var(--o-line); }
+.sw b { font-weight: 600; }
+.sw code { font-size: 11px; color: var(--o-muted); }
+.sw span { color: var(--o-muted); font-size: 11px; line-height: 1.3; }
+.type { display: grid; gap: 4px; padding-bottom: 12px; border-bottom: 1px solid var(--o-line); }
+.type:last-child { border-bottom: 0; padding-bottom: 0; }
+.type .s { font-size: clamp(20px, 2.4vw, 28px); line-height: 1.15; overflow-wrap: anywhere; }
+.type .m { font-size: 12px; color: var(--o-muted); }
+.tex { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 10px; }
+.tex div { display: grid; gap: 4px; font-size: 12px; color: var(--o-muted); }
+.tex i { height: 80px; border-radius: 6px; border: 1px solid var(--o-line); display: block; }
+.panel ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 14px; }
+.copy { margin: 0; display: grid; gap: 8px; }
+.copy p { margin: 0; padding: 10px 12px; border-radius: 6px; border: 1px dashed var(--o-line); font-size: 14px; }
+.panel .plain { margin: 0; font-size: 14px; }
+.note { font-size: 13px; color: var(--muted); }
+</style>
+<script src="data.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Personal site · mood board v2 · 3 options</span>
+    <h1>Mood Board Options</h1>
+    <p>Three directions built from your profile and your feedback on v1 (invented city, sci-fi forward, the cars not the racing). Each one has references, palette, type, textures, tone and UI ideas. Pick one, or mix parts ("A's map with C's colours"). Click a reference to open its source. Images are hotlinked for private reference only.</p>
+  </header>
+  <nav class="overview" id="overview" aria-label="Options"></nav>
+  <main id="options" style="display:grid;gap:40px"></main>
+  <p class="note">Rendered from <code>data.js</code>. Sources and notes: <code>docs/moodboard/research/</code>.</p>
+</div>
+<script>
+(() => {
+  const el = (tag, attrs = {}, html = "") => { const e = document.createElement(tag); Object.entries(attrs).forEach(([k, v]) => e.setAttribute(k, v)); e.innerHTML = html; return e; };
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const ov = document.getElementById("overview"), main = document.getElementById("options");
+
+  window.BOARD.options.forEach(o => {
+    const g = o.ground, display = o.type[0];
+    // overview card
+    const card = el("a", { class: "ov", href: "#opt-" + o.id, style: `background:${g.bg};color:${g.fg}` },
+      `<span class="l">Option ${o.letter}</span>
+       <h2 style="font-family:${display.css};font-weight:${display.weight}">${esc(o.name)}</h2>
+       <p>${esc(o.pitch.split(". ")[0])}.</p>
+       <div class="strip">${o.palette.map(p => `<i style="background:${p.hex}"></i>`).join("")}</div>`);
+    ov.appendChild(card);
+
+    // full option
+    const s = el("section", { class: "opt", id: "opt-" + o.id,
+      style: `background:${g.bg};color:${g.fg};--o-muted:${g.muted};--o-line:${g.line};--o-card:${g.card}` });
+    s.innerHTML = `
+      <div class="opt-head">
+        <span class="eyebrow" style="color:${g.muted}">Option ${o.letter}</span>
+        <h2 class="big" style="font-family:${display.css};font-weight:${display.weight}${display.stretch ? `;font-stretch:${display.stretch}` : ""}">${esc(o.name)}</h2>
+        <p>${esc(o.pitch)}</p>
+        <p class="why">${esc(o.why)}</p>
+        <ul class="kw">${o.keywords.map(k => `<li>${esc(k)}</li>`).join("")}</ul>
+      </div>
+      <div class="collage">${o.refs.map(r => `
+        <a class="ref" href="${esc(r.u)}" target="_blank" rel="noopener">
+          <img src="${esc(r.i)}" alt="${esc(r.t)}" loading="lazy" referrerpolicy="no-referrer">
+          <span class="cap"><b>${esc(r.t)}</b><span>${esc(r.w)}</span></span>
+        </a>`).join("")}</div>
+      <div class="grid2">
+        <div class="panel"><h3>Palette</h3><div class="swatches">${o.palette.map(p => `
+          <div class="sw"><i style="background:${p.hex}"></i><b>${esc(p.name)}</b><code>${p.hex}</code><span>${esc(p.role)}</span></div>`).join("")}</div></div>
+        <div class="panel"><h3>Type</h3>${o.type.map(t => `
+          <div class="type"><span class="m">${esc(t.role)} · ${esc(t.family)}</span>
+          <span class="s" style="font-family:${t.css};font-weight:${t.weight}${t.stretch ? `;font-stretch:${t.stretch}` : ""}">${esc(t.sample)}</span>
+          <span class="m">${esc(t.note)}</span></div>`).join("")}</div>
+      </div>
+      <div class="grid2">
+        <div class="panel"><h3>Textures</h3><div class="tex">${o.textures.map(t => `<div><i style="${t.css}"></i>${esc(t.name)}</div>`).join("")}</div></div>
+        <div class="panel"><h3>Tone of voice</h3><div class="copy">${o.microcopy.map(m => `<p>${esc(m)}</p>`).join("")}</div></div>
+      </div>
+      <div class="grid2">
+        <div class="panel"><h3>UI ideas</h3><ul>${o.ui.map(u => `<li>${esc(u)}</li>`).join("")}</ul></div>
+        <div class="panel"><h3>Sound</h3><p class="plain">${esc(o.sound)}</p><h3>The blog (calm register)</h3><p class="plain">${esc(o.blog)}</p></div>
+      </div>`;
+    main.appendChild(s);
+  });
+
+  document.querySelectorAll(".ref img").forEach(img => img.addEventListener("error", () => img.closest(".ref").classList.add("broken")));
+})();
+</script>
+</body>
+</html>
