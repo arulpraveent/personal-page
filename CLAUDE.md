@@ -21,8 +21,9 @@ VPS may come later (`docs/decisions/0002-hosting.md`).
 - Scaffolded (2026-12-03): the final mockup is now Eleventy templates in `src/`,
   building from the essays repo in CI (`content-sample/` locally by default).
 - Hosting: GitHub Pages via `.github/workflows/deploy.yml` (ADR 0002). Pages is
-  on (source: Actions, custom domain `arulpraveent.com`, 2026-12-07); the
-  build reads `arulpraveent/essays` with a read-only deploy key.
+  on (source: Actions, custom domain `arulpraveent.com`, 2026-12-07), live
+  over enforced HTTPS since 2026-12-08; the build reads `arulpraveent/essays`
+  with a read-only deploy key.
 
 ## Ground rules
 

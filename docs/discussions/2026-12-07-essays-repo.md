@@ -94,13 +94,17 @@
   - Pages switched on (source: Actions), custom domain `arulpraveent.com`.
   - Essays repo: `library/` and `cover.txt` committed and pushed.
 
+- DNS added at Cloudflare by the owner (A ×4, AAAA ×4, `www` CNAME, DNS
+  only). Checked: all resolve to GitHub; http://arulpraveent.com serves the
+  site and `www` redirects to it. Waiting on GitHub's HTTPS certificate.
+
 ## Open
 
 - Auto-publish from the essays repo: a trigger workflow there plus a
   fine-grained token (Actions read/write on personal-page only), which the
   owner creates in GitHub settings. Until then, publish by re-running the
   deploy (`gh workflow run deploy.yml -R arulpraveent/personal-page`).
-- DNS at Cloudflare (owner), then enforce HTTPS.
+- Enforce HTTPS once GitHub issues the certificate.
 - The essays repo has no `library/` yet, so the Library is empty with real
   content. The home page and library page say so gracefully.
 - Content still needed to finalize the home page (sent to the owner): photo,

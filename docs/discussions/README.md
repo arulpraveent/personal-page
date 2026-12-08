@@ -12,3 +12,4 @@ links to it.
 | [2026-12-02](2026-12-02-structure-stack-theme.md) | Folder structure, tech stack options |
 | [2026-12-03](2026-12-03-scope-theme-config.md) | Scope (home page about me + blog), theme direction, todo config, moodboard |
 | [2026-12-07](2026-12-07-essays-repo.md) | Connecting the essays repo: reading finalized essays as-is |
+| [2026-12-08](2026-12-08-go-live.md) | Go live: HTTPS certificate, enforced HTTPS |
